@@ -2148,6 +2148,734 @@ deploy-prod:
   },
 ];
 
+// CCNP Enterprise study track (ENCOR + ENARSI); supplemental operations topics are labelled.
+TECHS.push({
+  "id": "ccnp",
+  "name": "CCNP Routing & Switching",
+  "emoji": "🌐",
+  "color": "#0891b2",
+  "hours": 240,
+  "level": "Enterprise · ENCOR + ENARSI",
+  "phases": [
+    {
+      "title": "Phase 1 – Enterprise architecture and forwarding",
+      "meta": "Week 1 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-1",
+          "label": "Campus access/distribution/core, collapsed core, routed access; compare failure domains",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-2",
+          "label": "Control/data/management planes; ASIC, TCAM, CEF RIB/FIB/adjacency",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-3",
+          "label": "IPv4/IPv6 subnetting, ARP, NDP, ICMP, MTU and TCP/UDP",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-4",
+          "label": "Enterprise high availability, SSO/NSF, StackWise and StackWise Virtual concepts",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-5",
+          "label": "QoS classification, marking, policing, shaping and queues",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 2 – Layer 2 switching and VLANs",
+      "meta": "Week 2 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-6",
+          "label": "802.1Q tagging, native VLAN and allowed VLAN lists",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-7",
+          "label": "Access/voice VLANs, DTP, VTP v3 primary/server/client/off and pruning",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-8",
+          "label": "MAC learning, flooding, MAC flapping, broadcast and unknown unicast",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-9",
+          "label": "LACP EtherChannel, member consistency, load balancing and PAgP comparison",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-10",
+          "label": "SVIs, routed ports, inter-VLAN routing and SVI autostate",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 3 – Spanning tree and campus hardening",
+      "meta": "Week 3 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-11",
+          "label": "802.1D, RSTP/Rapid PVST+, root election and port roles",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-12",
+          "label": "MST regions, instances, revision and VLAN mappings",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-13",
+          "label": "PortFast edge versus network, BPDU Guard, Root Guard, Loop Guard",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-14",
+          "label": "UDLD aggressive, unidirectional fiber faults, errdisable recovery",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-15",
+          "label": "Storm control, loop isolation, MAC moves, STP topology changes and IGMP snooping",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 4 – Campus gateway and stack troubleshooting",
+      "meta": "Week 4 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-16",
+          "label": "Stack member numbering, stack ring, active/standby election and uplink redundancy",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-17",
+          "label": "HSRP active/standby, virtual IP/MAC, priority, preempt and object tracking",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-18",
+          "label": "VRRP concepts, first-hop redundancy design and failure testing",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-19",
+          "label": "DHCP relay, scopes, option 82, voice DHCP options, DORA and snooping",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-20",
+          "label": "Isolate a failed local SVI, native VLAN mismatch or loop across a nine-switch stack",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 5 – Routing foundations and policy",
+      "meta": "Week 5 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-21",
+          "label": "Administrative distance, longest prefix match, route recursion and CEF",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-22",
+          "label": "IPv4/IPv6 static routes, floating static routes and default routes",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-23",
+          "label": "Route maps, prefix lists, standard and extended ACLs",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-24",
+          "label": "Policy-based routing, IP SLA and object tracking",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-25",
+          "label": "Redistribution, route tags, metrics, filtering and loop prevention",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 6 – OSPF advanced",
+      "meta": "Week 6 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-26",
+          "label": "OSPFv2/v3 neighbor FSM, packets, DR/BDR and network types",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-27",
+          "label": "LSA types, LSDB, SPF, route selection and cost",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-28",
+          "label": "Multi-area design, ABR/ASBR, stub, totally stub and NSSA",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-29",
+          "label": "Summarization, authentication, filtering and virtual link concepts",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-30",
+          "label": "Troubleshoot area, timers, MTU, authentication and missing routes",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 7 – EIGRP advanced",
+      "meta": "Week 7 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-31",
+          "label": "DUAL, successors, feasible successors, feasibility condition and reported distance",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-32",
+          "label": "Classic and named EIGRP, IPv4/IPv6 address families",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-33",
+          "label": "Metric components, unequal-cost load balancing and variance",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-34",
+          "label": "Stub routing, summarization, authentication and filtering",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-35",
+          "label": "Troubleshoot adjacency, stuck-in-active, query scope and redistribution",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 8 – BGP advanced",
+      "meta": "Week 8 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-36",
+          "label": "eBGP/iBGP, TCP 179, peering, next-hop reachability and address families",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-37",
+          "label": "Best path attributes: weight, local preference, AS path, origin and MED",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-38",
+          "label": "Prefix filtering, route maps, communities and aggregation",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-39",
+          "label": "Route reflectors, multihop, multipath and IPv6 peering concepts",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-40",
+          "label": "Troubleshoot idle/active sessions, rejected prefixes, next-hop and policy",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 9 – VPNs and virtualization",
+      "meta": "Week 9 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-41",
+          "label": "VRF-Lite and overlapping address spaces; RD/RT concepts in MPLS VPNs",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-42",
+          "label": "GRE and IPsec fundamentals, IKEv2 and security associations",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-43",
+          "label": "DMVPN phases, mGRE, NHRP, spoke-to-spoke and dual-hub design",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-44",
+          "label": "MPLS labels, LDP, PE/CE, L3VPN control/data plane concepts",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-45",
+          "label": "LISP, VXLAN, overlay/underlay and network virtualization",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 10 – Enterprise infrastructure services",
+      "meta": "Week 10 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-46",
+          "label": "NAT/PAT and translation troubleshooting",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-47",
+          "label": "DHCPv4/v6, relay, IPv6 SLAAC and DHCPv6",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-48",
+          "label": "NTP, DNS, syslog and SNMPv2c/v3",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-49",
+          "label": "IP SLA, tracking, NetFlow and Flexible NetFlow",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-50",
+          "label": "Multicast IGMP, PIM sparse mode, RP and RPF; IGMP snooping versus routing",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 11 – Security and device hardening",
+      "meta": "Week 11 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-51",
+          "label": "AAA, TACACS+, RADIUS, local fallback and SSH",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-52",
+          "label": "IPv4/IPv6 ACLs, infrastructure ACLs and control plane policing",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-53",
+          "label": "DHCP snooping, Dynamic ARP Inspection, IP Source Guard and port security",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-54",
+          "label": "uRPF, IPv6 first-hop security and RA Guard",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-55",
+          "label": "802.1X/MAB, segmentation, secure management and least privilege",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 12 – Network assurance and incident response",
+      "meta": "Week 12 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-56",
+          "label": "Baseline interface counters, optics, CPU, memory and logs",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-57",
+          "label": "SPAN/RSPAN/ERSPAN, packet capture and packet walk",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-58",
+          "label": "Ping source/VRF, traceroute, CEF exact-route and route verification",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-59",
+          "label": "Catalyst Center assurance, telemetry and network health",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-60",
+          "label": "Structured troubleshooting: symptom, scope, hypothesis, evidence, fix, rollback and RCA",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 13 – SDN and enterprise fabrics",
+      "meta": "Week 13 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-61",
+          "label": "SD-Access fabric roles, control plane, data plane and policy plane",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-62",
+          "label": "Cisco SD-WAN controllers, OMP, TLOCs and secure overlay concepts",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-63",
+          "label": "Centralized versus distributed control, underlay versus overlay",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-64",
+          "label": "Fabric segmentation, VRFs, virtual networks and group-based policies",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-65",
+          "label": "Enterprise design trade-offs: campus, WAN, cloud and redundant connectivity",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 14 – Network programmability",
+      "meta": "Week 14 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-66",
+          "label": "Python basics, JSON/YAML and structured device data",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-67",
+          "label": "REST APIs, HTTP methods, status codes, authentication and TLS",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-68",
+          "label": "NETCONF, RESTCONF, YANG and model-driven telemetry",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-69",
+          "label": "Ansible network modules, inventory, idempotency and configuration backups",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-70",
+          "label": "Git-based config changes, validation, dry runs, secrets and rollback",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 15 – Extended operations and wireless review",
+      "meta": "Week 15 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-71",
+          "label": "Wireless RF basics, channel planning, roaming and client onboarding (supplemental)",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-72",
+          "label": "WLC/AP architecture, CAPWAP and WLAN security (supplemental; check current blueprint)",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-73",
+          "label": "Dual-site design: routed interconnect versus stretched VLANs",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-74",
+          "label": "Capacity planning, redundant uplinks, failure domains and maintenance windows",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-75",
+          "label": "Build change plans, test matrices, diagrams and operational documentation",
+          "hrs": 3
+        }
+      ]
+    },
+    {
+      "title": "Phase 16 – Exam preparation and capstone",
+      "meta": "Week 16 · 15hrs",
+      "topics": [
+        {
+          "id": "ccnp-76",
+          "label": "Map completed objectives to the current official ENCOR and ENARSI blueprints",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-77",
+          "label": "Timed ENCOR practice: architecture, infrastructure, assurance, security, automation",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-78",
+          "label": "Timed ENARSI practice: routing, VPNs, security and infrastructure services",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-79",
+          "label": "Blind troubleshooting drills: L2/L3, redistribution, DHCP, HSRP, DMVPN",
+          "hrs": 3
+        },
+        {
+          "id": "ccnp-80",
+          "label": "Capstone: dual-core, eight-branch network with controlled failover and evidence report",
+          "hrs": 3
+        }
+      ]
+    }
+  ],
+  "commands": "# Layer 1 and StackWise diagnostics\n! On the access stack and core uplink (privileged EXEC). Check CRC/input errors, optical levels and stack ring health; exact support varies by model. Baseline counters before changing ports.\nshow switch\nshow switch stack-ports summary\nshow inventory\nshow interfaces status\nshow interfaces counters errors\nshow interfaces transceiver detail\nshow interfaces TenGigabitEthernet1/1/4\nshow logging\n\n# VLAN and trunk verification\n! On both ends of each trunk. Native VLAN and allowed VLAN lists must agree with design. VLAN 105 is an example, not a universal native VLAN.\nshow vlan brief\nshow interfaces trunk\nshow interfaces TenGigabitEthernet1/1/4 switchport\nshow mac address-table dynamic vlan 102\nshow vtp status\nshow etherchannel summary\nshow lacp neighbor\n\n# VLAN / SVI lab configuration\n! Core (global config then interface config); example isolated subnet. A working SVI requires an active VLAN and eligible forwarding port. For DHCP clients use the lab server address only if reachable.\nconfigure terminal\nvlan 102\n name DATA\nexit\ninterface Vlan102\n ip address 10.10.25.1 255.255.255.0\n ip helper-address 192.0.2.25\n no shutdown\nexit\nip routing\nend\nshow ip interface brief\nshow ip route connected\nping 10.10.25.2 source Vlan102\n\n# Access port baseline\n! Access switch, endpoint port only; replace interface with lab port. BPDU Guard intentionally disables a port receiving BPDUs; do not apply edge settings to inter-switch uplinks.\nconfigure terminal\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 102\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nend\nshow spanning-tree interface GigabitEthernet1/0/10 detail\n\n# 802.1Q trunk lab\n! Both core and access switch uplink interfaces; configure matching native and allowed VLANs, adapting the interface ID. Make changes through console in lab; replacing allowed VLANs can interrupt service.\nconfigure terminal\ninterface TenGigabitEthernet1/1/4\n switchport mode trunk\n switchport trunk native vlan 105\n switchport trunk allowed vlan 102,105\nend\nshow interfaces trunk\nshow spanning-tree inconsistentports\n\n# STP loop and root analysis\n! Core and access stack, EXEC. A low root priority does not rule out a loop. Compare topology change origin, root ID, inconsistent ports, MAC moves and CPU. Shut only a confirmed suspect edge port after recording evidence.\nshow spanning-tree root\nshow spanning-tree vlan 102 detail\nshow spanning-tree vlan 105 detail\nshow spanning-tree inconsistentports\nshow mac address-table dynamic\nshow processes cpu sorted\nshow interfaces counters errors\nshow logging | include SPANTREE|MACFLAP|UDLD|ERR_DISABLE\n\n# STP protection lab\n! Core: set intended root priority per VLAN; access: use secondary priority as designed. Loop Guard and Root Guard belong on different roles; UDLD aggressive is appropriate for supported point-to-point fiber, with peer support. Do not blindly enable on production.\nconfigure terminal\nspanning-tree mode rapid-pvst\nspanning-tree vlan 102,105 priority 4096\nend\nshow spanning-tree root\nshow udld neighbors\nshow interfaces status err-disabled\nshow errdisable recovery\n\n# LACP EtherChannel lab\n! On both switches: use compatible spare links; member configuration and port-channel settings must agree. Verify before carrying traffic.\nconfigure terminal\ninterface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 102,105\n channel-group 1 mode active\nexit\ninterface Port-channel1\n switchport mode trunk\n switchport trunk allowed vlan 102,105\nend\nshow etherchannel summary\nshow interfaces port-channel 1\n\n# HSRP core A example\n! Both cores share the same VLAN/subnet in this lab. Core A physical IP .2, core B .3; both use VIP .1 and group 102. Core B lower priority 100. Do not assign VIP as physical SVI IP; do not stretch VLANs across sites without design review.\nconfigure terminal\ninterface Vlan102\n ip address 10.10.25.2 255.255.255.0\n standby version 2\n standby 102 ip 10.10.25.1\n standby 102 priority 110\n standby 102 preempt\nend\nshow standby brief\nshow standby\n\n# IP SLA and floating route lab\n! Router, IPv4 example. Use a reachable probe destination beyond the primary path; ensure a backup route cannot make the primary probe falsely succeed. Replace example next hops. Apply route changes only in an isolated lab.\nconfigure terminal\nip sla 10\n icmp-echo 192.0.2.10\n frequency 5\nexit\nip sla schedule 10 life forever start-time now\ntrack 10 ip sla 10 reachability\nip route 0.0.0.0 0.0.0.0 198.51.100.1 track 10\nip route 0.0.0.0 0.0.0.0 203.0.113.1 200\nend\nshow track\nshow ip sla statistics\nshow ip route\n\n# OSPFv2 lab\n! Router R1: sample interface and router ID; set unique IDs and matching area on R2. Check adjacency, LSDB and RIB. Passive by default protects non-routing-facing interfaces.\nconfigure terminal\nrouter ospf 10\n router-id 1.1.1.1\n passive-interface default\n no passive-interface GigabitEthernet0/0\nexit\ninterface GigabitEthernet0/0\n ip ospf 10 area 0\nend\nshow ip ospf neighbor\nshow ip ospf interface brief\nshow ip ospf database\nshow ip route ospf\n\n# OSPFv3 verification\n! Router EXEC; syntax varies between legacy OSPFv3 and address-family implementations. Verify interface, area, instance, link-local reachability and authentication.\nshow ipv6 interface brief\nshow ospfv3 neighbor\nshow ospfv3 database\nshow ipv6 route ospf\n\n# EIGRP lab\n! R1 classic IPv4 example; R2 needs same AS and directly connected subnet. Confirm metric and authentication compatibility, passive status and topology.\nconfigure terminal\nrouter eigrp 100\n network 10.0.12.0 0.0.0.255\n passive-interface default\n no passive-interface GigabitEthernet0/0\nend\nshow ip eigrp neighbors\nshow ip eigrp topology\nshow ip protocols\nshow ip route eigrp\n\n# BGP lab\n! R1 in AS 65001; peer R2 in AS 65002 at 192.0.2.2. Advertise only the intended prefix if exact route exists in local RIB; add explicit inbound/outbound policy before any external peering.\nconfigure terminal\nrouter bgp 65001\n neighbor 192.0.2.2 remote-as 65002\n address-family ipv4 unicast\n  neighbor 192.0.2.2 activate\n  network 198.51.100.0 mask 255.255.255.0\n exit-address-family\nend\nshow bgp ipv4 unicast summary\nshow bgp ipv4 unicast\nshow ip route bgp\n\n# Route policy and redistribution verification\n! Router EXEC. Review route maps, prefix lists, route tags and protocol RIB. Avoid mutual redistribution without explicit filtering/tagging and loop prevention.\nshow ip prefix-list\nshow route-map\nshow ip protocols\nshow ip route\nshow ip cef\nshow ip cef exact-route 192.0.2.1 198.51.100.10\n\n# VRF-Lite lab\n! Router/switch with VRF support. Moving an interface into a VRF can remove its existing IP configuration; use a spare interface. Separate VRFs need explicit route leaking to communicate.\nconfigure terminal\nvrf definition LAB\n address-family ipv4\n exit-address-family\nexit\ninterface GigabitEthernet0/1\n vrf forwarding LAB\n ip address 192.0.2.1 255.255.255.0\n no shutdown\nend\nshow vrf\nshow ip route vrf LAB\nping vrf LAB 192.0.2.2\n\n# DMVPN / GRE / IPsec checks\n! Hub and spoke EXEC. Verify underlay reachability, tunnel source, NHRP registration, IKE/IPsec SAs, routing and MTU. These are diagnostics, not a complete VPN configuration.\nshow dmvpn detail\nshow ip nhrp\nshow interfaces Tunnel0\nshow crypto ikev2 sa\nshow crypto ipsec sa\nshow ip route\nshow ip ospf neighbor\n\n# DHCP, multicast and NAT diagnostics\n! On the relevant gateway/router/switch. DHCP snooping binding applies if enabled; NAT counters only where NAT is configured. IGMP snooping TCN flood suppression does not disable STP or block normal unicast ping by itself.\nshow ip dhcp snooping\nshow ip dhcp snooping binding\nshow ip igmp snooping vlan 102\nshow ip igmp groups\nshow ip pim neighbor\nshow ip mroute\nshow ip nat translations\nshow ip nat statistics\n\n# AAA, edge security and management\n! Read-only checks on the device. Review trust boundaries before enabling DHCP snooping/DAI; preserve console access before modifying AAA. Never publish actual secrets.\nshow access-lists\nshow ip arp inspection\nshow port-security interface GigabitEthernet1/0/10\nshow authentication sessions\nshow ip ssh\nshow ntp associations\nshow logging\nshow policy-map control-plane\n\n# Assurance and recovery\n! Run on affected core/access/router. Capture timestamps and before/after outputs. Do not clear counters or reload before collecting evidence. Roll back the smallest verified change.\nshow clock\nshow version\nshow ip interface brief\nshow interfaces counters errors\nshow processes cpu sorted\nshow processes memory sorted\nshow ip route\nshow ip arp\nshow logging\n\n# Automation / RESTCONF lab\n! From an isolated lab workstation with a trusted certificate; LAB_USER is prompted for password by curl. IOS XE must have RESTCONF/HTTPS and authorized credentials configured. Never paste credentials in Git.\ncurl --user LAB_USER --cacert lab-ca.pem -H 'Accept: application/yang-data+json' https://lab-router.example/restconf/data/ietf-interfaces:interfaces\nansible --version\nansible-playbook -i inventory.yml backup.yml --check",
+  "runbooks": [
+    {
+      "title": "Layer 1 and StackWise diagnostics",
+      "note": "On the access stack and core uplink (privileged EXEC). Check CRC/input errors, optical levels and stack ring health; exact support varies by model. Baseline counters before changing ports.",
+      "code": "show switch\nshow switch stack-ports summary\nshow inventory\nshow interfaces status\nshow interfaces counters errors\nshow interfaces transceiver detail\nshow interfaces TenGigabitEthernet1/1/4\nshow logging"
+    },
+    {
+      "title": "VLAN and trunk verification",
+      "note": "On both ends of each trunk. Native VLAN and allowed VLAN lists must agree with design. VLAN 105 is an example, not a universal native VLAN.",
+      "code": "show vlan brief\nshow interfaces trunk\nshow interfaces TenGigabitEthernet1/1/4 switchport\nshow mac address-table dynamic vlan 102\nshow vtp status\nshow etherchannel summary\nshow lacp neighbor"
+    },
+    {
+      "title": "VLAN / SVI lab configuration",
+      "note": "Core (global config then interface config); example isolated subnet. A working SVI requires an active VLAN and eligible forwarding port. For DHCP clients use the lab server address only if reachable.",
+      "code": "configure terminal\nvlan 102\n name DATA\nexit\ninterface Vlan102\n ip address 10.10.25.1 255.255.255.0\n ip helper-address 192.0.2.25\n no shutdown\nexit\nip routing\nend\nshow ip interface brief\nshow ip route connected\nping 10.10.25.2 source Vlan102"
+    },
+    {
+      "title": "Access port baseline",
+      "note": "Access switch, endpoint port only; replace interface with lab port. BPDU Guard intentionally disables a port receiving BPDUs; do not apply edge settings to inter-switch uplinks.",
+      "code": "configure terminal\ninterface GigabitEthernet1/0/10\n switchport mode access\n switchport access vlan 102\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nend\nshow spanning-tree interface GigabitEthernet1/0/10 detail"
+    },
+    {
+      "title": "802.1Q trunk lab",
+      "note": "Both core and access switch uplink interfaces; configure matching native and allowed VLANs, adapting the interface ID. Make changes through console in lab; replacing allowed VLANs can interrupt service.",
+      "code": "configure terminal\ninterface TenGigabitEthernet1/1/4\n switchport mode trunk\n switchport trunk native vlan 105\n switchport trunk allowed vlan 102,105\nend\nshow interfaces trunk\nshow spanning-tree inconsistentports"
+    },
+    {
+      "title": "STP loop and root analysis",
+      "note": "Core and access stack, EXEC. A low root priority does not rule out a loop. Compare topology change origin, root ID, inconsistent ports, MAC moves and CPU. Shut only a confirmed suspect edge port after recording evidence.",
+      "code": "show spanning-tree root\nshow spanning-tree vlan 102 detail\nshow spanning-tree vlan 105 detail\nshow spanning-tree inconsistentports\nshow mac address-table dynamic\nshow processes cpu sorted\nshow interfaces counters errors\nshow logging | include SPANTREE|MACFLAP|UDLD|ERR_DISABLE"
+    },
+    {
+      "title": "STP protection lab",
+      "note": "Core: set intended root priority per VLAN; access: use secondary priority as designed. Loop Guard and Root Guard belong on different roles; UDLD aggressive is appropriate for supported point-to-point fiber, with peer support. Do not blindly enable on production.",
+      "code": "configure terminal\nspanning-tree mode rapid-pvst\nspanning-tree vlan 102,105 priority 4096\nend\nshow spanning-tree root\nshow udld neighbors\nshow interfaces status err-disabled\nshow errdisable recovery"
+    },
+    {
+      "title": "LACP EtherChannel lab",
+      "note": "On both switches: use compatible spare links; member configuration and port-channel settings must agree. Verify before carrying traffic.",
+      "code": "configure terminal\ninterface range GigabitEthernet1/0/1 - 2\n switchport mode trunk\n switchport trunk allowed vlan 102,105\n channel-group 1 mode active\nexit\ninterface Port-channel1\n switchport mode trunk\n switchport trunk allowed vlan 102,105\nend\nshow etherchannel summary\nshow interfaces port-channel 1"
+    },
+    {
+      "title": "HSRP core A example",
+      "note": "Both cores share the same VLAN/subnet in this lab. Core A physical IP .2, core B .3; both use VIP .1 and group 102. Core B lower priority 100. Do not assign VIP as physical SVI IP; do not stretch VLANs across sites without design review.",
+      "code": "configure terminal\ninterface Vlan102\n ip address 10.10.25.2 255.255.255.0\n standby version 2\n standby 102 ip 10.10.25.1\n standby 102 priority 110\n standby 102 preempt\nend\nshow standby brief\nshow standby"
+    },
+    {
+      "title": "IP SLA and floating route lab",
+      "note": "Router, IPv4 example. Use a reachable probe destination beyond the primary path; ensure a backup route cannot make the primary probe falsely succeed. Replace example next hops. Apply route changes only in an isolated lab.",
+      "code": "configure terminal\nip sla 10\n icmp-echo 192.0.2.10\n frequency 5\nexit\nip sla schedule 10 life forever start-time now\ntrack 10 ip sla 10 reachability\nip route 0.0.0.0 0.0.0.0 198.51.100.1 track 10\nip route 0.0.0.0 0.0.0.0 203.0.113.1 200\nend\nshow track\nshow ip sla statistics\nshow ip route"
+    },
+    {
+      "title": "OSPFv2 lab",
+      "note": "Router R1: sample interface and router ID; set unique IDs and matching area on R2. Check adjacency, LSDB and RIB. Passive by default protects non-routing-facing interfaces.",
+      "code": "configure terminal\nrouter ospf 10\n router-id 1.1.1.1\n passive-interface default\n no passive-interface GigabitEthernet0/0\nexit\ninterface GigabitEthernet0/0\n ip ospf 10 area 0\nend\nshow ip ospf neighbor\nshow ip ospf interface brief\nshow ip ospf database\nshow ip route ospf"
+    },
+    {
+      "title": "OSPFv3 verification",
+      "note": "Router EXEC; syntax varies between legacy OSPFv3 and address-family implementations. Verify interface, area, instance, link-local reachability and authentication.",
+      "code": "show ipv6 interface brief\nshow ospfv3 neighbor\nshow ospfv3 database\nshow ipv6 route ospf"
+    },
+    {
+      "title": "EIGRP lab",
+      "note": "R1 classic IPv4 example; R2 needs same AS and directly connected subnet. Confirm metric and authentication compatibility, passive status and topology.",
+      "code": "configure terminal\nrouter eigrp 100\n network 10.0.12.0 0.0.0.255\n passive-interface default\n no passive-interface GigabitEthernet0/0\nend\nshow ip eigrp neighbors\nshow ip eigrp topology\nshow ip protocols\nshow ip route eigrp"
+    },
+    {
+      "title": "BGP lab",
+      "note": "R1 in AS 65001; peer R2 in AS 65002 at 192.0.2.2. Advertise only the intended prefix if exact route exists in local RIB; add explicit inbound/outbound policy before any external peering.",
+      "code": "configure terminal\nrouter bgp 65001\n neighbor 192.0.2.2 remote-as 65002\n address-family ipv4 unicast\n  neighbor 192.0.2.2 activate\n  network 198.51.100.0 mask 255.255.255.0\n exit-address-family\nend\nshow bgp ipv4 unicast summary\nshow bgp ipv4 unicast\nshow ip route bgp"
+    },
+    {
+      "title": "Route policy and redistribution verification",
+      "note": "Router EXEC. Review route maps, prefix lists, route tags and protocol RIB. Avoid mutual redistribution without explicit filtering/tagging and loop prevention.",
+      "code": "show ip prefix-list\nshow route-map\nshow ip protocols\nshow ip route\nshow ip cef\nshow ip cef exact-route 192.0.2.1 198.51.100.10"
+    },
+    {
+      "title": "VRF-Lite lab",
+      "note": "Router/switch with VRF support. Moving an interface into a VRF can remove its existing IP configuration; use a spare interface. Separate VRFs need explicit route leaking to communicate.",
+      "code": "configure terminal\nvrf definition LAB\n address-family ipv4\n exit-address-family\nexit\ninterface GigabitEthernet0/1\n vrf forwarding LAB\n ip address 192.0.2.1 255.255.255.0\n no shutdown\nend\nshow vrf\nshow ip route vrf LAB\nping vrf LAB 192.0.2.2"
+    },
+    {
+      "title": "DMVPN / GRE / IPsec checks",
+      "note": "Hub and spoke EXEC. Verify underlay reachability, tunnel source, NHRP registration, IKE/IPsec SAs, routing and MTU. These are diagnostics, not a complete VPN configuration.",
+      "code": "show dmvpn detail\nshow ip nhrp\nshow interfaces Tunnel0\nshow crypto ikev2 sa\nshow crypto ipsec sa\nshow ip route\nshow ip ospf neighbor"
+    },
+    {
+      "title": "DHCP, multicast and NAT diagnostics",
+      "note": "On the relevant gateway/router/switch. DHCP snooping binding applies if enabled; NAT counters only where NAT is configured. IGMP snooping TCN flood suppression does not disable STP or block normal unicast ping by itself.",
+      "code": "show ip dhcp snooping\nshow ip dhcp snooping binding\nshow ip igmp snooping vlan 102\nshow ip igmp groups\nshow ip pim neighbor\nshow ip mroute\nshow ip nat translations\nshow ip nat statistics"
+    },
+    {
+      "title": "AAA, edge security and management",
+      "note": "Read-only checks on the device. Review trust boundaries before enabling DHCP snooping/DAI; preserve console access before modifying AAA. Never publish actual secrets.",
+      "code": "show access-lists\nshow ip arp inspection\nshow port-security interface GigabitEthernet1/0/10\nshow authentication sessions\nshow ip ssh\nshow ntp associations\nshow logging\nshow policy-map control-plane"
+    },
+    {
+      "title": "Assurance and recovery",
+      "note": "Run on affected core/access/router. Capture timestamps and before/after outputs. Do not clear counters or reload before collecting evidence. Roll back the smallest verified change.",
+      "code": "show clock\nshow version\nshow ip interface brief\nshow interfaces counters errors\nshow processes cpu sorted\nshow processes memory sorted\nshow ip route\nshow ip arp\nshow logging"
+    },
+    {
+      "title": "Automation / RESTCONF lab",
+      "note": "From an isolated lab workstation with a trusted certificate; LAB_USER is prompted for password by curl. IOS XE must have RESTCONF/HTTPS and authorized credentials configured. Never paste credentials in Git.",
+      "code": "curl --user LAB_USER --cacert lab-ca.pem -H 'Accept: application/yang-data+json' https://lab-router.example/restconf/data/ietf-interfaces:interfaces\nansible --version\nansible-playbook -i inventory.yml backup.yml --check"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Cisco CCNP Enterprise certification",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html"
+    },
+    {
+      "title": "350-401 ENCOR official exam and topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/encor.html"
+    },
+    {
+      "title": "300-410 ENARSI official exam and topics",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/enarsi.html"
+    },
+    {
+      "title": "Cisco Learning Network – current exam blueprints",
+      "url": "https://learningnetwork.cisco.com/s/certification-exam-topics"
+    },
+    {
+      "title": "Cisco U. CCNP Enterprise learning paths",
+      "url": "https://u.cisco.com/certifications/ccnp-enterprise"
+    },
+    {
+      "title": "Cisco IOS XE configuration guides",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe/series.html"
+    },
+    {
+      "title": "Cisco Modeling Labs",
+      "url": "https://developer.cisco.com/docs/modeling-labs/"
+    },
+    {
+      "title": "EVE-NG documentation",
+      "url": "https://www.eve-ng.net/"
+    },
+    {
+      "title": "Cisco Packet Tracer",
+      "url": "https://www.netacad.com/cisco-packet-tracer"
+    },
+    {
+      "title": "Cisco DevNet learning",
+      "url": "https://developer.cisco.com/learning/"
+    },
+    {
+      "title": "Ansible Cisco IOS collection",
+      "url": "https://docs.ansible.com/ansible/latest/collections/cisco/ios/"
+    }
+  ],
+  "projects": [
+    {
+      "title": "01 · Campus VLAN / trunk / SVI",
+      "desc": "2 switches, 2 PCs, VLANs 102 and 105. Configure VLAN 102 access, matching trunks and SVI on core. Verify MAC table, SVI up/up and ping. Inject a native VLAN mismatch; identify inconsistent ports and restore matching values."
+    },
+    {
+      "title": "02 · STP root and redundant uplinks",
+      "desc": "3 switches in triangle. Set intended root and secondary, observe alternate/discarding port, then remove forwarding link and measure reconvergence. Inject wrong root priority and repair. Never deliberately form an uncontrolled loop outside isolated simulation."
+    },
+    {
+      "title": "03 · EtherChannel / fiber fault",
+      "desc": "2 switches with redundant links. Build LACP, mismatch an allowed VLAN on one member, inspect suspended/inconsistent state and fix. Test single-link loss. On physical supported hardware, inspect optical readings and UDLD; simulator support varies."
+    },
+    {
+      "title": "04 · Nine-member access stack incident",
+      "desc": "Represent nine logical access members plus core and downstream copper switch. Baseline SVI ping, counters, STP and MACs; enable endpoint ports in batches then bisect suspect batch. Record MAC moves, broadcasts and affected VLAN; isolate only confirmed suspect port. Compare before/after. Real StackWise ring faults require compatible hardware."
+    },
+    {
+      "title": "05 · HSRP and DHCP failover",
+      "desc": "Two L3 switches sharing VLAN 102, VIP 10.10.25.1, two distinct physical IPs, lab DHCP server and relay. Test endpoint lease, active/standby, upstream failure with tracking and recovery. Measure dropped packets; confirm no duplicate IPs."
+    },
+    {
+      "title": "06 · OSPF multi-area and OSPFv3",
+      "desc": "4 routers, area 0 plus area 10. Add loopbacks, summarize at ABR, inspect LSAs. Inject mismatched area/hello/MTU, diagnose adjacency states, repair and verify IPv4/IPv6 end-to-end."
+    },
+    {
+      "title": "07 · EIGRP DUAL",
+      "desc": "4 routers in redundant topology. Calculate feasible successor, change delay in lab, test unequal-cost paths, then inject passive-interface or AS mismatch. Restore adjacency and verify topology table."
+    },
+    {
+      "title": "08 · BGP routing policy",
+      "desc": "3 routers in private ASes. Establish eBGP and iBGP, advertise lab prefixes, apply explicit prefix lists and local preference. Inject wrong remote AS or inaccessible next hop; repair and validate best path."
+    },
+    {
+      "title": "09 · Redistribution and PBR",
+      "desc": "Three routing domains (OSPF/EIGRP/BGP). Tag redistributed routes, filter re-entry, set seed metric where needed, verify no loops. Test PBR using a specific test source and compare regular route lookup."
+    },
+    {
+      "title": "10 · Dual-hub DMVPN",
+      "desc": "Two hub routers and two spokes over isolated underlay. Build Phase 3 mGRE/NHRP with IPsec using platform documentation. Verify registrations, SAs and spoke-to-spoke path; fail primary hub and measure recovery."
+    },
+    {
+      "title": "11 · VRF and MPLS concepts",
+      "desc": "Two overlapping tenant subnets in separate VRFs. Confirm isolation, then implement controlled leaking only if required. Extend with PE/P/CE MPLS lab on supported images and verify labels and VPN routes."
+    },
+    {
+      "title": "12 · Infrastructure security",
+      "desc": "Lab DHCP server and two access ports. Configure snooping with only genuine uplink trusted; test DAI using a controlled client and correct bindings. Test ACLs, SSH, AAA fallback and log evidence; preserve console access."
+    },
+    {
+      "title": "13 · Monitoring and assurance",
+      "desc": "Export syslog/SNMP or telemetry to a lab collector, configure SPAN to a capture host and use IP SLA. Diagnose an artificial interface loss using logs, packet captures and counters; produce incident timeline."
+    },
+    {
+      "title": "14 · Network automation",
+      "desc": "Use Git, Ansible network_cli or RESTCONF with a lab IOS XE image. Collect facts and config backups, validate intended VLAN changes, run dry-run where supported, review diff, apply in lab, verify and roll back. Keep credentials outside Git."
+    },
+    {
+      "title": "15 · Dual-site, eight-branch capstone",
+      "desc": "Two core sites, distinct site VLAN IDs/subnets, redundant WAN paths and local FHRP, routing over a lab DMVPN overlay, DHCP relay, data/voice VLANs. Design primary/backup paths; test core, uplink and hub failure. Deliver topology, addressing, configs, verification matrix, convergence measurements and rollback plan."
+    },
+    {
+      "title": "16 · Exam readiness",
+      "desc": "Compare official exam topics against your checked objectives. Complete timed practice questions and blind fault tickets; aim for repeated 85%+ practice performance (study target, not Cisco passing score) and explain root cause without notes."
+    }
+  ]
+});
+
 const SIDEBAR_ITEMS = TECHS.map(t=>({id:t.id,name:t.name,emoji:t.emoji,color:t.color}));
 SIDEBAR_ITEMS.push({id:'kb',name:'Knowledge Base',emoji:'📚',color:'#a78bfa',isKB:true});
 
@@ -2429,6 +3157,12 @@ function renderSidebar() {
   newLabel.textContent = 'Infrastructure & Cloud';
   nav.appendChild(newLabel);
   SIDEBAR_ITEMS.forEach(item => { if (newItems.includes(item.id)) appendSidebarItem(nav, item); });
+
+  const networkLabel = document.createElement('div');
+  networkLabel.className = 'sidebar-section-label';
+  networkLabel.textContent = 'Enterprise Networking';
+  nav.appendChild(networkLabel);
+  SIDEBAR_ITEMS.forEach(item => { if (item.id === 'ccnp') appendSidebarItem(nav, item); });
 
   const coreLabel = document.createElement('div');
   coreLabel.className = 'sidebar-section-label';
@@ -3008,6 +3742,12 @@ function renderTechView(tech) {
       // Notebook is displayed beside the Linux Administration hero above.
     } else if (tech.id === 'ansible') {
       html += renderAnsibleNotebook(tech);
+    } else if (tech.id === 'ccnp') {
+      html += '<section class="tech-unified-panel"><div class="tech-unified-heading">Cisco IOS / IOS XE · Configuration & Troubleshooting</div><p style="color:var(--txt-secondary);font-size:13px;margin-bottom:12px">Read the device and mode guidance first. Examples are for isolated labs, not production scripts. Adapt interfaces and IPs; verify feature support. Collect read-only evidence before changing configuration.</p>';
+      for (const runbook of tech.runbooks) {
+        html += '<details class="tech-command-category"><summary><span class="tech-arrow"></span><span>' + escapeHtml(runbook.title) + '</span></summary><div style="padding:0 14px 14px"><p style="color:var(--txt-secondary);font-size:13px;margin:8px 0 12px">' + escapeHtml(runbook.note) + '</p><div class="code-block-wrap"><div class="code-block-header"><span class="code-block-lang">Lab CLI / verification</span><button class="copy-btn">Copy</button></div><pre style="overflow-x:auto">' + escapeHtml(runbook.code) + '</pre></div></div></details>';
+      }
+      html += '</section>';
     } else {
       const lines = String(tech.commands || '').split('\n').map(line => line.trim()).filter(Boolean);
       const groups = [];
