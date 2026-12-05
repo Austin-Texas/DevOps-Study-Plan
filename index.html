@@ -2876,6 +2876,1005 @@ TECHS.push({
   ]
 });
 
+// Exam-focused tracks, independently tracked to preserve original CCNP progress.
+const CCNP_EXAM_TRACKS = [
+  {
+    "id": "encor",
+    "name": "CCNP ENCOR · 350-401",
+    "emoji": "🎓",
+    "color": "#2563eb",
+    "level": "Exam-focused · 120 min official exam",
+    "hours": 100,
+    "examMinutes": 120,
+    "practiceMinutes": 30,
+    "blueprint": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf",
+    "questions": [
+      {
+        "domain": 0,
+        "objective": "1.1.b",
+        "prompt": "A distribution switch loses its active supervisor. Which technology is designed to preserve supported state during supervisor switchover?",
+        "options": [
+          "SSO",
+          "NAT overload",
+          "VTP pruning",
+          "SPAN"
+        ],
+        "answer": 0,
+        "explanation": "SSO synchronizes supported state to the standby supervisor; FHRP instead protects a host gateway."
+      },
+      {
+        "domain": 0,
+        "objective": "1.2.a",
+        "prompt": "In Catalyst SD-WAN, which component distributes OMP routing information?",
+        "options": [
+          "SD-WAN Manager (vManage)",
+          "WAN Edge only",
+          "DHCP server",
+          "SD-WAN Controller (vSmart)"
+        ],
+        "answer": 3,
+        "explanation": "The controller exchanges OMP routes and distributes centralized control-plane policy; Manager handles management."
+      },
+      {
+        "domain": 0,
+        "objective": "1.3.a",
+        "prompt": "Which protocol maps endpoint identifiers to routing locators in SD-Access?",
+        "options": [
+          "LACP",
+          "NTP",
+          "LISP",
+          "STP"
+        ],
+        "answer": 2,
+        "explanation": "LISP provides endpoint mapping; VXLAN carries fabric data traffic."
+      },
+      {
+        "domain": 1,
+        "objective": "2.1.a",
+        "prompt": "A hypervisor runs directly on server hardware rather than a host OS. Which type is it?",
+        "options": [
+          "Virtual switch",
+          "Type 1",
+          "Type 2",
+          "Container runtime"
+        ],
+        "answer": 1,
+        "explanation": "A type 1 hypervisor runs on the hardware; type 2 runs atop a host OS."
+      },
+      {
+        "domain": 1,
+        "objective": "2.2.a",
+        "prompt": "Two customers use identical IPv4 prefixes on one router. Which feature provides independent routing tables?",
+        "options": [
+          "VRF",
+          "PAT alone",
+          "PortFast",
+          "IP SLA"
+        ],
+        "answer": 0,
+        "explanation": "VRFs isolate routing tables; inspect them using show ip route vrf NAME."
+      },
+      {
+        "domain": 2,
+        "objective": "3.1.a",
+        "prompt": "SW1 native VLAN 105; SW2 native VLAN 99. Logs report PVID inconsistency. What is the best first correction?",
+        "options": [
+          "Disable spanning tree",
+          "Set both ports to access VLAN 1",
+          "Clear the MAC table repeatedly",
+          "Match the native VLAN configuration at both ends"
+        ],
+        "answer": 3,
+        "explanation": "A native VLAN mismatch can place untagged frames in different VLANs and trigger STP inconsistency. Restore the intended trunk design."
+      },
+      {
+        "domain": 2,
+        "objective": "3.1.b",
+        "prompt": "Two LACP ports are configured passive/passive. Why is the bundle not negotiating?",
+        "options": [
+          "The root bridge is too far away",
+          "The IP MTU must be 1500",
+          "Neither initiates LACP negotiation",
+          "LACP requires PAgP desirable"
+        ],
+        "answer": 2,
+        "explanation": "At least one side must be active; active/passive and active/active can negotiate."
+      },
+      {
+        "domain": 2,
+        "objective": "3.1.c",
+        "prompt": "A BPDU arrives on a PortFast endpoint port with BPDU Guard enabled. What is expected?",
+        "options": [
+          "The port becomes an LACP member",
+          "The port enters err-disabled state",
+          "The switch becomes root immediately",
+          "The BPDU is always ignored"
+        ],
+        "answer": 1,
+        "explanation": "BPDU Guard protects the edge by disabling a port receiving a BPDU. Investigate before recovery."
+      },
+      {
+        "domain": 2,
+        "objective": "3.2.b",
+        "prompt": "Two OSPF routers reach EXSTART but never FULL; timers and areas match. Which mismatch is especially likely?",
+        "options": [
+          "Interface MTU",
+          "BGP local preference",
+          "HSRP group number",
+          "DNS search suffix"
+        ],
+        "answer": 0,
+        "explanation": "OSPF database description exchange can fail because of incompatible MTUs. Verify both interface MTUs rather than blindly ignoring the check."
+      },
+      {
+        "domain": 2,
+        "objective": "3.2.c",
+        "prompt": "Two valid BGP paths have equal weight; one has local preference 200 and the other 100. Which wins at this decision step?",
+        "options": [
+          "Local preference 100",
+          "Longest AS path",
+          "Highest MED",
+          "Local preference 200"
+        ],
+        "answer": 3,
+        "explanation": "Higher local preference wins before AS path length in the usual Cisco best-path sequence."
+      },
+      {
+        "domain": 2,
+        "objective": "3.3.c",
+        "prompt": "HSRP active priority 110; standby priority 100 with preempt enabled. Tracking subtracts 30 from active. What is expected?",
+        "options": [
+          "Both routers must use the same physical IP",
+          "HSRP changes the virtual IP",
+          "Standby becomes active after convergence",
+          "Active remains active because original priority was 110"
+        ],
+        "answer": 2,
+        "explanation": "Effective priority becomes 80, so the higher-priority preempting peer can take over while retaining the VIP."
+      },
+      {
+        "domain": 3,
+        "objective": "4.2",
+        "prompt": "Which Flexible NetFlow component specifies which fields form the flow key and which are collected?",
+        "options": [
+          "SPAN destination",
+          "Flow record",
+          "Flow exporter",
+          "Flow monitor alone"
+        ],
+        "answer": 1,
+        "explanation": "The record defines match and collect fields. The exporter sends records, and the monitor binds the record and exporter."
+      },
+      {
+        "domain": 3,
+        "objective": "4.3",
+        "prompt": "Which mirroring technology transports captured packets across a routed network using GRE?",
+        "options": [
+          "ERSPAN",
+          "Local SPAN",
+          "RSPAN only",
+          "LACP"
+        ],
+        "answer": 0,
+        "explanation": "ERSPAN encapsulates mirrored traffic for routed transport; RSPAN uses a VLAN."
+      },
+      {
+        "domain": 4,
+        "objective": "5.1.b",
+        "prompt": "An AAA login list uses group tacacs+ local. The TACACS+ server explicitly rejects a password. What normally happens?",
+        "options": [
+          "The local account always overrides the reject",
+          "The user automatically receives privilege 15",
+          "The router disables AAA",
+          "Authentication fails; local fallback is not used merely for a reject"
+        ],
+        "answer": 3,
+        "explanation": "Fallback occurs on an unavailable/error method, not ordinary explicit authentication failure."
+      },
+      {
+        "domain": 4,
+        "objective": "5.2.a",
+        "prompt": "An ACL permits TCP from 192.0.2.0/24 to a web server on port 443 and has no other entries. What happens to unmatched IPv4 traffic?",
+        "options": [
+          "Redirected to a proxy",
+          "Matched by a default permit",
+          "Implicitly denied",
+          "Permitted because TCP is configured"
+        ],
+        "answer": 2,
+        "explanation": "ACL processing is first-match with an implicit deny; include required additional traffic intentionally."
+      },
+      {
+        "domain": 4,
+        "objective": "5.2.b",
+        "prompt": "Transit data works, but OSPF packets to the router are being dropped by a control-plane policy. Which command helps identify policing drops?",
+        "options": [
+          "show etherchannel summary",
+          "show policy-map control-plane",
+          "show vlan brief",
+          "show ip nat translations"
+        ],
+        "answer": 1,
+        "explanation": "Inspect CoPP class counters and policer drops; correct the specific class/rate after validating policy."
+      },
+      {
+        "domain": 4,
+        "objective": "5.4.d",
+        "prompt": "Which technology provides encryption and integrity for Ethernet frames on a link?",
+        "options": [
+          "MACsec",
+          "TrustSec SGT alone",
+          "OSPF authentication",
+          "VXLAN alone"
+        ],
+        "answer": 0,
+        "explanation": "MACsec protects Layer 2 frames; TrustSec SGTs support group-based access policy."
+      },
+      {
+        "domain": 5,
+        "objective": "6.1",
+        "prompt": "Python: routes = ['OSPF','BGP']; print(routes[1]). What is printed?",
+        "options": [
+          "OSPF",
+          "1",
+          "IndexError",
+          "BGP"
+        ],
+        "answer": 3,
+        "explanation": "Python lists are zero-indexed; index 1 selects the second element."
+      },
+      {
+        "domain": 5,
+        "objective": "6.5",
+        "prompt": "A REST API returns HTTP 401. What does this normally indicate?",
+        "options": [
+          "The requested route is unreachable at Layer 3",
+          "The body is always valid JSON",
+          "Authentication is missing or invalid",
+          "A successful creation"
+        ],
+        "answer": 2,
+        "explanation": "401 means authentication is needed or invalid; 403 usually indicates authorization refusal."
+      },
+      {
+        "domain": 5,
+        "objective": "6.6",
+        "prompt": "Which EEM statement matches a syslog message containing LINK-3-UPDOWN?",
+        "options": [
+          "transport input ssh",
+          "event syslog pattern \"LINK-3-UPDOWN\"",
+          "action 1.0 syslog msg \"LINK-3-UPDOWN\"",
+          "ip sla 10"
+        ],
+        "answer": 1,
+        "explanation": "The event statement triggers the applet; action statements define what happens after the event."
+      }
+    ],
+    "phases": [
+      {
+        "title": "1. Architecture · 15%",
+        "meta": "15 study hours",
+        "weight": 15,
+        "topics": [
+          {
+            "id": "encor-obj-1-1",
+            "label": "1.1.a — Compare collapsed-core, three-tier, fabric and cloud architectures",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-1-2",
+            "label": "1.1.b — Explain redundant paths, first-hop gateway resilience and SSO",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-1-3",
+            "label": "1.2.a–b — Identify SD-WAN controller/edge roles; evaluate benefits and constraints",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-1-4",
+            "label": "1.3.a–b — Explain SD-Access LISP, VXLAN, policy and traditional-campus integration",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-1-5",
+            "label": "1.4 — Read QoS class maps, policies, marking, policing and shaping",
+            "hrs": 3
+          }
+        ]
+      },
+      {
+        "title": "2. Virtualization · 10%",
+        "meta": "10 study hours",
+        "weight": 10,
+        "topics": [
+          {
+            "id": "encor-obj-2-1",
+            "label": "2.1.a–c — Bare-metal vs hosted hypervisors, VMs, virtual switches",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-2-2",
+            "label": "2.2.a — Configure separate VRF routing tables and interfaces",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-2-3",
+            "label": "2.2.b — Build and verify GRE and IPsec transport",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-2-4",
+            "label": "2.3.a–b — Compare LISP endpoint mapping and VXLAN encapsulation",
+            "hrs": 2
+          }
+        ]
+      },
+      {
+        "title": "3. Infrastructure · 30%",
+        "meta": "30 study hours",
+        "weight": 30,
+        "topics": [
+          {
+            "id": "encor-obj-3-1",
+            "label": "3.1.a — Diagnose static trunks, DTP and native/allowed VLAN mismatch",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-2",
+            "label": "3.1.b — Diagnose static bundles, LACP and PAgP negotiation",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-3",
+            "label": "3.1.c — Configure RSTP/MST, root selection, BPDU Guard and Root Guard",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-4",
+            "label": "3.2.a — Contrast OSPF/EIGRP algorithms, metrics, load sharing and areas",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-5",
+            "label": "3.2.b — Implement OSPFv2/v3 normal areas, adjacency, network types, summaries, filters and passive interfaces",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-6",
+            "label": "3.2.c — Establish direct eBGP and interpret best path",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-7",
+            "label": "3.2.d — Explain PBR match/set and default forwarding",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-8",
+            "label": "3.3.a — Read NTP and PTP configurations",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-3-9",
+            "label": "3.3.b — Configure static/dynamic NAT and PAT",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-3-10",
+            "label": "3.3.c — Configure HSRP and VRRP; validate failover",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-3-11",
+            "label": "3.3.d — Explain RPF, PIM-SM, IGMPv2/v3, SSM, bidirectional PIM and MSDP",
+            "hrs": 2
+          }
+        ]
+      },
+      {
+        "title": "4. Network assurance · 10%",
+        "meta": "10 study hours",
+        "weight": 10,
+        "topics": [
+          {
+            "id": "encor-obj-4-1",
+            "label": "4.1 — Diagnose using conditional debugging, ping, traceroute, SNMP and syslog",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-4-2",
+            "label": "4.2 — Configure Flexible NetFlow records, exporters and monitors",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-4-3",
+            "label": "4.3 — Configure local, remote-VLAN and GRE-encapsulated mirroring",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-4-4",
+            "label": "4.4 — Configure and validate IP SLA probes",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-4-5",
+            "label": "4.5 — Explain Catalyst Center provisioning, monitoring and AI-assisted assurance",
+            "hrs": 1
+          },
+          {
+            "id": "encor-obj-4-6",
+            "label": "4.6 — Enable and verify NETCONF and RESTCONF",
+            "hrs": 1
+          }
+        ]
+      },
+      {
+        "title": "5. Security · 20%",
+        "meta": "20 study hours",
+        "weight": 20,
+        "topics": [
+          {
+            "id": "encor-obj-5-1",
+            "label": "5.1.a–b — Configure console/VTY authentication, local users and AAA authorization",
+            "hrs": 5
+          },
+          {
+            "id": "encor-obj-5-2",
+            "label": "5.2.a–b — Configure ACLs and control-plane policing",
+            "hrs": 5
+          },
+          {
+            "id": "encor-obj-5-3",
+            "label": "5.3 — Explain API tokens, HTTPS, authorization and secure credential handling",
+            "hrs": 5
+          },
+          {
+            "id": "encor-obj-5-4",
+            "label": "5.4.a–d — Compare threat defense, endpoint protection, NGFW, TrustSec and MACsec",
+            "hrs": 5
+          }
+        ]
+      },
+      {
+        "title": "6. Automation and AI · 15%",
+        "meta": "15 study hours",
+        "weight": 15,
+        "topics": [
+          {
+            "id": "encor-obj-6-1",
+            "label": "6.1 — Read Python variables, collections, loops, functions and output",
+            "hrs": 3
+          },
+          {
+            "id": "encor-obj-6-2",
+            "label": "6.2 — Create syntactically valid JSON",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-6-3",
+            "label": "6.3 — Explain YANG schema, validation and model-driven operations",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-6-4",
+            "label": "6.4 — Describe Catalyst Center and SD-WAN Manager API use",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-6-5",
+            "label": "6.5 — Interpret HTTP status codes and REST payloads",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-6-6",
+            "label": "6.6 — Build an EEM event/action applet",
+            "hrs": 2
+          },
+          {
+            "id": "encor-obj-6-7",
+            "label": "6.7 — Compare installed agents with agentless automation",
+            "hrs": 2
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "title": "Official Cisco exam page",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/encor.html"
+      },
+      {
+        "title": "Official numbered exam objectives (PDF)",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-401-ENCORE-v1.2.pdf"
+      },
+      {
+        "title": "Cisco official training overview",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/encor.html"
+      },
+      {
+        "title": "Cisco exam tutorial",
+        "url": "https://learningnetwork.cisco.com/s/cisco-certification-exam-tutorials"
+      },
+      {
+        "title": "Cisco IOS XE configuration guides",
+        "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe/series.html"
+      }
+    ]
+  },
+  {
+    "id": "enarsi",
+    "name": "CCNP ENARSI · 300-410",
+    "emoji": "🧭",
+    "color": "#0f766e",
+    "level": "Exam-focused · 90 min official exam",
+    "hours": 100,
+    "examMinutes": 90,
+    "practiceMinutes": 23,
+    "blueprint": "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1-7-2025.pdf",
+    "questions": [
+      {
+        "domain": 0,
+        "objective": "1.1",
+        "prompt": "Routing table candidates for 10.20.0.0/16: OSPF AD 110, internal EIGRP AD 90. Both valid. Which is installed?",
+        "options": [
+          "Internal EIGRP",
+          "OSPF",
+          "Both because prefixes match",
+          "Whichever has lower numeric protocol metric"
+        ],
+        "answer": 0,
+        "explanation": "For identical prefixes, lower administrative distance is preferred. Metrics from different protocols are not directly compared."
+      },
+      {
+        "domain": 0,
+        "objective": "1.2–1.4",
+        "prompt": "A route redistributed from OSPF into EIGRP re-enters OSPF via another ASBR. What policy directly prevents feedback?",
+        "options": [
+          "Increase all interface MTUs",
+          "Enable OSPF passive on every link",
+          "Use NAT overload",
+          "Tag on export and deny that tag on re-entry"
+        ],
+        "answer": 3,
+        "explanation": "Route tags identify redistributed origin; filter the tag on return while permitting intended other routes."
+      },
+      {
+        "domain": 0,
+        "objective": "1.9.c",
+        "prompt": "EIGRP successor FD=1000. Alternate neighbor RD=900, total distance=1500. Does alternate meet feasibility condition?",
+        "options": [
+          "No, RD must exceed FD",
+          "Yes only if variance is 1",
+          "Yes, 900 is less than 1000",
+          "No, total distance exceeds 1000"
+        ],
+        "answer": 2,
+        "explanation": "The feasibility condition compares neighbor reported distance against feasible distance; variance affects unequal-cost installation separately."
+      },
+      {
+        "domain": 0,
+        "objective": "1.10.c",
+        "prompt": "An OSPF area must allow redistribution by a local ASBR while restricting normal external LSAs from other areas. Which area type fits?",
+        "options": [
+          "Backbone only",
+          "NSSA",
+          "Stub",
+          "Totally stub"
+        ],
+        "answer": 1,
+        "explanation": "An NSSA permits local external routes as type 7 LSAs, translated at an ABR as appropriate."
+      },
+      {
+        "domain": 0,
+        "objective": "1.11.b",
+        "prompt": "An iBGP router receives a route but the advertised next hop is unreachable in its IGP. What is the best diagnosis?",
+        "options": [
+          "BGP next-hop reachability is missing",
+          "The route is valid because TCP established",
+          "The router must disable IPv6",
+          "OSPF DR must be changed"
+        ],
+        "answer": 0,
+        "explanation": "A BGP route requires next-hop reachability to be usable; fix IGP reachability or appropriate next-hop-self policy."
+      },
+      {
+        "domain": 0,
+        "objective": "1.11.d",
+        "prompt": "An iBGP client advertises a learned route to a route reflector. Why is a reflector useful?",
+        "options": [
+          "It converts all iBGP peers into eBGP",
+          "It removes the need for next-hop reachability",
+          "It replaces all IGP routing",
+          "It can reflect iBGP-learned routes according to reflection rules"
+        ],
+        "answer": 3,
+        "explanation": "Route reflection relaxes full-mesh requirements with rules and loop prevention using originator/cluster information."
+      },
+      {
+        "domain": 0,
+        "objective": "1.8",
+        "prompt": "An OSPF adjacency remains up for many seconds after a forwarding-path failure with link state still up. What technology can accelerate detection?",
+        "options": [
+          "NAT",
+          "RSPAN",
+          "BFD",
+          "VTP"
+        ],
+        "answer": 2,
+        "explanation": "BFD provides fast path failure detection and can notify routing protocols; tune timers to device capacity and network conditions."
+      },
+      {
+        "domain": 1,
+        "objective": "2.1",
+        "prompt": "Which MPLS protocol distributes label bindings for conventional hop-by-hop label switching?",
+        "options": [
+          "IGMP",
+          "LDP",
+          "NHRP",
+          "HSRP"
+        ],
+        "answer": 1,
+        "explanation": "LDP advertises label bindings along IGP-reachable paths; routers swap labels along the LSP."
+      },
+      {
+        "domain": 1,
+        "objective": "2.2",
+        "prompt": "Which attribute controls VPN route import/export in an MPLS Layer 3 VPN?",
+        "options": [
+          "Route target",
+          "Route distinguisher alone",
+          "OSPF process ID",
+          "VLAN native ID"
+        ],
+        "answer": 0,
+        "explanation": "RT extended communities determine import/export; RD makes otherwise overlapping VPN prefixes unique."
+      },
+      {
+        "domain": 1,
+        "objective": "2.3.b",
+        "prompt": "A DMVPN spoke reaches the hub underlay IP but never registers its tunnel mapping. Which command is most relevant?",
+        "options": [
+          "show spanning-tree root",
+          "show ip nat statistics",
+          "show vlan brief",
+          "show ip nhrp"
+        ],
+        "answer": 3,
+        "explanation": "NHRP maps tunnel IPs to NBMA addresses; inspect registrations, NHS settings and reachability."
+      },
+      {
+        "domain": 1,
+        "objective": "2.3.e",
+        "prompt": "In DMVPN Phase 3, which mechanism helps a spoke learn a direct shortcut after traffic initially goes via hub?",
+        "options": [
+          "BGP route dampening",
+          "VTP pruning",
+          "NHRP redirect and shortcut",
+          "STP root guard"
+        ],
+        "answer": 2,
+        "explanation": "Hub redirects and spoke shortcut processing enable dynamic direct paths; verify NHRP and IPsec."
+      },
+      {
+        "domain": 2,
+        "objective": "3.1",
+        "prompt": "SSH logins fail after enabling AAA. TACACS+ is unreachable and no local fallback exists. Best safe recovery approach?",
+        "options": [
+          "Reload without checking startup config",
+          "Use console/out-of-band access and configure validated local fallback",
+          "Delete every ACL remotely",
+          "Disable IP routing"
+        ],
+        "answer": 1,
+        "explanation": "Console access avoids lockout; verify AAA method lists, reachability and fallback before saving."
+      },
+      {
+        "domain": 2,
+        "objective": "3.2.c",
+        "prompt": "Strict uRPF drops valid asymmetric traffic. Why?",
+        "options": [
+          "The reverse best path does not use the receiving interface",
+          "The packet lacks an MPLS label",
+          "The destination is not a broadcast",
+          "The packet is not encrypted"
+        ],
+        "answer": 0,
+        "explanation": "Strict uRPF expects the reverse path on the ingress interface; evaluate loose mode or design changes consistent with anti-spoofing requirements."
+      },
+      {
+        "domain": 2,
+        "objective": "3.3",
+        "prompt": "BGP sessions flap while interface forwarding is normal. CoPP BGP class drop counters climb. Which finding is most relevant?",
+        "options": [
+          "Native VLAN always mismatches",
+          "NAT translations expired",
+          "HSRP has no VIP",
+          "Control-plane policer is dropping BGP packets"
+        ],
+        "answer": 3,
+        "explanation": "CoPP can discard locally destined control packets while transit forwarding continues; verify classification and rate before changes."
+      },
+      {
+        "domain": 2,
+        "objective": "3.4",
+        "prompt": "Unauthorized IPv6 router advertisements cause hosts to select a rogue gateway. Which feature directly mitigates this on access ports?",
+        "options": [
+          "HSRP preempt",
+          "NetFlow exporter",
+          "RA Guard",
+          "DHCPv4 relay"
+        ],
+        "answer": 2,
+        "explanation": "RA Guard restricts unwanted router advertisements on untrusted ports; validate platform handling of extension headers."
+      },
+      {
+        "domain": 3,
+        "objective": "4.1",
+        "prompt": "SSH is permitted by the VTY transport but connections from a management subnet time out. Which check directly tests VTY source filtering?",
+        "options": [
+          "Disable SNMP",
+          "Inspect line vty access-class and its ACL counters",
+          "Inspect STP root priority only",
+          "Change BGP AS number"
+        ],
+        "answer": 1,
+        "explanation": "VTY access-class can block source addresses even when SSH transport and credentials are correct."
+      },
+      {
+        "domain": 3,
+        "objective": "4.2",
+        "prompt": "An SNMPv3 manager uses authPriv but the device user is configured authNoPriv. What should be checked?",
+        "options": [
+          "Security level, auth/privacy protocols and credentials",
+          "LACP system ID",
+          "OSPF cost",
+          "Native VLAN only"
+        ],
+        "answer": 0,
+        "explanation": "SNMPv3 settings must agree; authPriv requires both authentication and privacy."
+      },
+      {
+        "domain": 3,
+        "objective": "4.3",
+        "prompt": "A debug generates excessive console output on a busy router. What is the appropriate immediate action?",
+        "options": [
+          "clear ip route *",
+          "reload",
+          "erase startup-config",
+          "undebug all"
+        ],
+        "answer": 3,
+        "explanation": "Stop the debug, then use scoped/conditional diagnostics in a controlled window."
+      },
+      {
+        "domain": 3,
+        "objective": "4.4",
+        "prompt": "DHCP DISCOVER reaches a routed client VLAN but the remote server never sees it. Which configuration should be checked on the client-facing SVI?",
+        "options": [
+          "switchport mode trunk on the SVI",
+          "ip nat outside only",
+          "ip helper-address and routing to the DHCP server",
+          "standby preempt only"
+        ],
+        "answer": 2,
+        "explanation": "The relay forwards DHCP requests to a remote server; verify helper, ACLs, scope selection and return reachability."
+      },
+      {
+        "domain": 3,
+        "objective": "4.5",
+        "prompt": "An IP SLA probe tracks a primary WAN but still succeeds through backup after primary fails. Why is failover logic unreliable?",
+        "options": [
+          "OSPF ignores all tracking",
+          "The probe destination can be reached via the backup path",
+          "ICMP always fails across routers",
+          "HSRP disables IP SLA"
+        ],
+        "answer": 1,
+        "explanation": "A reachability probe must represent the intended path; constrain its source/routing or use a path-specific target and verify both failures."
+      }
+    ],
+    "phases": [
+      {
+        "title": "1. Layer 3 technologies · 35%",
+        "meta": "35 study hours",
+        "weight": 35,
+        "topics": [
+          {
+            "id": "enarsi-obj-1-1",
+            "label": "1.1 — Diagnose administrative-distance selection for identical prefixes",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-1-2",
+            "label": "1.2 — Debug route-map ordering, match/set, tags and filters",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-1-3",
+            "label": "1.3 — Prevent loops with tags, filtering, split horizon and poisoning",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-1-4",
+            "label": "1.4 — Repair route redistribution and seed metrics",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-1-5",
+            "label": "1.5 — Diagnose manual/automatic summaries and discard routes",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-1-6",
+            "label": "1.6 — Configure PBR and validate selected next hop",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-7",
+            "label": "1.7 — Configure VRF-Lite and inspect independent RIBs",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-8",
+            "label": "1.8 — Explain BFD failure detection and routing-protocol integration",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-9",
+            "label": "1.9.a–b — EIGRP IPv4/IPv6, classic/named, VRF/global, peering and authentication",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-10",
+            "label": "1.9.c–f — EIGRP DUAL, RD/FD/FC, SIA, stubs, variance and metrics",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-11",
+            "label": "1.10.a–b — OSPFv2/v3 address families, adjacency and authentication",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-12",
+            "label": "1.10.c — OSPF network types, normal/transit/stub/NSSA/totally stub areas, router roles and virtual links",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-13",
+            "label": "1.10.d — OSPF route type and cost preference",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-14",
+            "label": "1.11.a–b — BGP IPv4/IPv6, iBGP/eBGP, VRF, next hop, multihop, authentication, AS formats, refresh, synchronization, peer groups, states and timers",
+            "hrs": 2
+          },
+          {
+            "id": "enarsi-obj-1-15",
+            "label": "1.11.c–e — BGP best path, single route reflector and import/export policy",
+            "hrs": 2
+          }
+        ]
+      },
+      {
+        "title": "2. VPN technologies · 20%",
+        "meta": "20 study hours",
+        "weight": 20,
+        "topics": [
+          {
+            "id": "enarsi-obj-2-1",
+            "label": "2.1 — Explain MPLS LSRs, LDP, labels and label-switched paths",
+            "hrs": 7
+          },
+          {
+            "id": "enarsi-obj-2-2",
+            "label": "2.2 — Explain PE/CE, VPNv4, RD/RT and MPLS L3VPN forwarding",
+            "hrs": 7
+          },
+          {
+            "id": "enarsi-obj-2-3",
+            "label": "2.3.a–e — Implement single-hub DMVPN: GRE/mGRE, NHRP, IPsec, dynamic peers and direct spoke traffic",
+            "hrs": 6
+          }
+        ]
+      },
+      {
+        "title": "3. Infrastructure security · 20%",
+        "meta": "20 study hours",
+        "weight": 20,
+        "topics": [
+          {
+            "id": "enarsi-obj-3-1",
+            "label": "3.1 — Diagnose local/TACACS+/RADIUS AAA and fallback",
+            "hrs": 5
+          },
+          {
+            "id": "enarsi-obj-3-2",
+            "label": "3.2.a–c — Repair IPv4 standard/extended/time ACLs, IPv6 filters and uRPF",
+            "hrs": 5
+          },
+          {
+            "id": "enarsi-obj-3-3",
+            "label": "3.3 — Diagnose CoPP drops for management traffic and routing adjacencies",
+            "hrs": 5
+          },
+          {
+            "id": "enarsi-obj-3-4",
+            "label": "3.4 — Explain RA/DHCPv6 guard, binding tables, ND inspection/snooping and source guard",
+            "hrs": 5
+          }
+        ]
+      },
+      {
+        "title": "4. Infrastructure services · 25%",
+        "meta": "25 study hours",
+        "weight": 25,
+        "topics": [
+          {
+            "id": "enarsi-obj-4-1",
+            "label": "4.1.a–c — Repair console/VTY, Telnet/SSH, HTTP(S), SCP and FTP/TFTP access",
+            "hrs": 4
+          },
+          {
+            "id": "enarsi-obj-4-2",
+            "label": "4.2 — Diagnose SNMP v2c/v3 credentials, security levels and reachability",
+            "hrs": 4
+          },
+          {
+            "id": "enarsi-obj-4-3",
+            "label": "4.3 — Interpret syslog, local logs, timestamps, conditional debug and telemetry",
+            "hrs": 4
+          },
+          {
+            "id": "enarsi-obj-4-4",
+            "label": "4.4 — Diagnose DHCPv4/v6 client, server, relay and options",
+            "hrs": 4
+          },
+          {
+            "id": "enarsi-obj-4-5",
+            "label": "4.5 — Diagnose IP SLA reachability, delay, jitter and track dependencies",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-4-6",
+            "label": "4.6 — Repair v9/Flexible NetFlow and IPFIX exports",
+            "hrs": 3
+          },
+          {
+            "id": "enarsi-obj-4-7",
+            "label": "4.7 — Use Catalyst Center Assurance to isolate device, client and network health issues",
+            "hrs": 3
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "title": "Official Cisco exam page",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/enarsi.html"
+      },
+      {
+        "title": "Official numbered exam objectives (PDF)",
+        "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/300-410-ENARSI-v1.1-7-2025.pdf"
+      },
+      {
+        "title": "Cisco official training overview",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/enarsi.html"
+      },
+      {
+        "title": "Cisco exam tutorial",
+        "url": "https://learningnetwork.cisco.com/s/cisco-certification-exam-tutorials"
+      },
+      {
+        "title": "Cisco IOS XE configuration guides",
+        "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe/series.html"
+      }
+    ]
+  }
+];
+const ccnpField = TECHS.find(t=>t.id==='ccnp');
+for(const exam of CCNP_EXAM_TRACKS){exam.runbooks=ccnpField.runbooks;exam.commands=ccnpField.commands;exam.projects=ccnpField.projects;TECHS.push(exam);}
 const SIDEBAR_ITEMS = TECHS.map(t=>({id:t.id,name:t.name,emoji:t.emoji,color:t.color}));
 SIDEBAR_ITEMS.push({id:'kb',name:'Knowledge Base',emoji:'📚',color:'#a78bfa',isKB:true});
 
@@ -3162,7 +4161,7 @@ function renderSidebar() {
   networkLabel.className = 'sidebar-section-label';
   networkLabel.textContent = 'Enterprise Networking';
   nav.appendChild(networkLabel);
-  SIDEBAR_ITEMS.forEach(item => { if (item.id === 'ccnp') appendSidebarItem(nav, item); });
+  SIDEBAR_ITEMS.forEach(item => { if (['ccnp','encor','enarsi'].includes(item.id)) appendSidebarItem(nav, item); });
 
   const coreLabel = document.createElement('div');
   coreLabel.className = 'sidebar-section-label';
@@ -3674,6 +4673,42 @@ function attachAnsibleNotebook(tech){
 }
 
 // ─── TECH VIEW ───
+
+const ccnpAttempts = {};
+let ccnpTimer = null;
+function examButton(label,action){return '<button type="button" data-exam-action="'+action+'" style="background:var(--accent);color:white;border:0;border-radius:9px;padding:10px 14px;margin:6px 6px 6px 0;font-weight:600;cursor:pointer">'+label+'</button>';}
+function renderCcnpExam(tech){
+ const st=ccnpAttempts[tech.id]; const qs=tech.questions;
+ let h='<section class="tech-unified-panel" id="ccnp-exam"><div class="tech-unified-heading">'+escapeHtml(tech.name)+' · Practice Exam</div><p style="font-size:13px;color:var(--txt-secondary);margin:8px 0">Original study questions, not actual Cisco exam items or a prediction of passing. This 20-question mini-mock mirrors published domain percentages; official exam duration: '+tech.examMinutes+' minutes. Practice timer: '+tech.practiceMinutes+' minutes.</p>';
+ if(!st) return h+examButton('Start timed mini-mock','start')+examButton('Start untimed practice','untimed')+'</section>';
+ if(st.finished){
+   const correct=qs.filter((q,i)=>st.answers[i]===q.answer).length;
+   h+='<h3 style="font-size:22px;margin:12px 0">'+correct+' / '+qs.length+' correct · '+Math.round(100*correct/qs.length)+'%</h3><p style="font-size:13px">Study benchmark: 85% (not an official Cisco passing score). Unanswered items count as incorrect.</p>';
+   tech.phases.forEach((p,d)=>{const ids=qs.map((q,i)=>q.domain===d?i:-1).filter(i=>i>=0);h+='<p style="margin:8px 0">'+escapeHtml(p.title)+': '+ids.filter(i=>st.answers[i]===qs[i].answer).length+'/'+ids.length+'</p>';});
+   qs.forEach((q,i)=>{const ok=st.answers[i]===q.answer;h+='<details class="tech-command-category"><summary><span class="tech-arrow"></span>'+ (ok?'✓ ':'✗ ')+ (i+1)+'. '+escapeHtml(q.objective)+' — '+escapeHtml(q.prompt)+'</summary><div style="padding:14px;white-space:pre-wrap">Your answer: '+escapeHtml(q.options[st.answers[i]]||'Unanswered')+'<p style="margin:8px 0;font-weight:700">Correct: '+escapeHtml(q.options[q.answer])+'</p>'+escapeHtml(q.explanation)+'</div></details>';});
+   return h+examButton('New attempt','reset')+'</section>';
+ }
+ const i=st.index,q=qs[i];h+='<p style="font-size:13px;margin:10px 0">Question '+(i+1)+' / '+qs.length+' · Answered '+Object.keys(st.answers).length+' · <span id="ccnp-clock">'+(st.deadline?'Timed':'Untimed')+'</span></p><h3 style="font-size:17px;font-weight:700;margin:12px 0;white-space:pre-wrap">'+escapeHtml(q.prompt)+'</h3><fieldset style="border:0"><legend style="font-size:12px;color:var(--txt-muted)">Select one answer</legend>';
+ q.options.forEach((o,j)=>{h+='<label style="display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;background:var(--bg-section);border-radius:10px;cursor:pointer"><input type="radio" name="ccnp-option" value="'+j+'" '+(st.answers[i]===j?'checked':'')+'> '+escapeHtml(o)+'</label>';});
+ h+='</fieldset><div style="display:flex;flex-wrap:wrap;gap:4px;margin:10px 0">';
+ qs.forEach((_,j)=>{h+='<button type="button" data-exam-index="'+j+'" style="border:1px solid var(--border);padding:7px 10px;border-radius:7px;background:'+(i===j?'var(--accent)':Object.hasOwn(st.answers,j)?'var(--accent-light)':'var(--bg-section)')+';color:'+(i===j?'white':'var(--txt-primary)')+'">'+(j+1)+'</button>';});
+ return h+'</div>'+(i>0?examButton('Previous','prev'):'')+(i<qs.length-1?examButton('Next','next'):'')+examButton('Submit and review','submit')+'</section>';
+}
+function attachCcnpExam(tech){
+ clearInterval(ccnpTimer);
+ const root=document.getElementById('ccnp-exam');if(!root)return;
+ root.addEventListener('change',e=>{if(e.target.name==='ccnp-option'){const st=ccnpAttempts[tech.id];st.answers[st.index]=Number(e.target.value);render();}});
+ root.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;const action=button.dataset.examAction;let st=ccnpAttempts[tech.id];
+ if(action==='start'||action==='untimed'){ccnpAttempts[tech.id]={index:0,answers:{},deadline:action==='start'?Date.now()+tech.practiceMinutes*60000:null,finished:false};}
+ else if(action==='reset'){delete ccnpAttempts[tech.id];}
+ else if(st&&!st.finished){if(button.dataset.examIndex!==undefined)st.index=Number(button.dataset.examIndex);else if(action==='next')st.index=Math.min(tech.questions.length-1,st.index+1);else if(action==='prev')st.index=Math.max(0,st.index-1);else if(action==='submit'){if(Object.keys(st.answers).length<tech.questions.length&&!confirm('Submit with unanswered questions?'))return;st.finished=true;}else return;}
+ else return;render();
+ });
+ function tick(){const st=ccnpAttempts[tech.id],clock=document.getElementById('ccnp-clock');if(!root.isConnected||!st||st.finished||!st.deadline||!clock){clearInterval(ccnpTimer);return;}const sec=Math.max(0,Math.ceil((st.deadline-Date.now())/1000));clock.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');if(sec===0){st.finished=true;clearInterval(ccnpTimer);render();}}
+ ccnpTimer=setInterval(tick,250);tick();
+}
+
 function renderTechView(tech) {
   const pct = getTechPct(tech.id);
   const hrsDone = getTechHoursDone(tech.id);
@@ -3708,10 +4743,14 @@ function renderTechView(tech) {
       <button class="tab-btn tech-tab-btn ${activeTechTab==='commands'?'active':''}" data-tab="commands">Commands</button>
       <button class="tab-btn tech-tab-btn ${activeTechTab==='resources'?'active':''}" data-tab="resources">Resources</button>
       <button class="tab-btn tech-tab-btn ${activeTechTab==='projects'?'active':''}" data-tab="projects">Projects</button>
+      ${tech.questions ? `<button class="tab-btn tech-tab-btn ${activeTechTab==='exam'?'active':''}" data-tab="exam">Practice Exam</button>` : ''}
     </div>
   `;
 
-  if (activeTechTab === 'topics') {
+  if (activeTechTab === 'exam' && tech.questions) {
+    html += renderCcnpExam(tech);
+  } else if (activeTechTab === 'topics') {
+    if(tech.questions) html += '<div class="tech-unified-panel"><div class="tech-unified-heading">Exam objective checklist</div><p style="font-size:13px;color:var(--txt-secondary)">Official domain weights and numbered objectives, paraphrased as study tasks. Open Resources for the Cisco blueprint. The original CCNP track contains supplemental operations labs. Hours are a suggested allocation, not a Cisco requirement.</p></div>';
     html += '<div class="tech-unified-panel"><div class="tech-unified-heading">Learning topics</div>';
     tech.phases.forEach((phase, pi) => {
       const phaseTopics = phase.topics;
@@ -3742,7 +4781,7 @@ function renderTechView(tech) {
       // Notebook is displayed beside the Linux Administration hero above.
     } else if (tech.id === 'ansible') {
       html += renderAnsibleNotebook(tech);
-    } else if (tech.id === 'ccnp') {
+    } else if (['ccnp','encor','enarsi'].includes(tech.id)) {
       html += '<section class="tech-unified-panel"><div class="tech-unified-heading">Cisco IOS / IOS XE · Configuration & Troubleshooting</div><p style="color:var(--txt-secondary);font-size:13px;margin-bottom:12px">Read the device and mode guidance first. Examples are for isolated labs, not production scripts. Adapt interfaces and IPs; verify feature support. Collect read-only evidence before changing configuration.</p>';
       for (const runbook of tech.runbooks) {
         html += '<details class="tech-command-category"><summary><span class="tech-arrow"></span><span>' + escapeHtml(runbook.title) + '</span></summary><div style="padding:0 14px 14px"><p style="color:var(--txt-secondary);font-size:13px;margin:8px 0 12px">' + escapeHtml(runbook.note) + '</p><div class="code-block-wrap"><div class="code-block-header"><span class="code-block-lang">Lab CLI / verification</span><button class="copy-btn">Copy</button></div><pre style="overflow-x:auto">' + escapeHtml(runbook.code) + '</pre></div></div></details>';
@@ -3995,6 +5034,7 @@ function attachTechEventListeners(tech) {
       render();
     });
   });
+  if(tech.questions && activeTechTab==='exam') attachCcnpExam(tech);
   if (tech && tech.id === 'ansible' && activeTechTab === 'commands') attachAnsibleNotebook(tech);
   if (tech && tech.id === 'linux' && activeTechTab === 'commands') {
     const search = document.getElementById('linux-command-search');
