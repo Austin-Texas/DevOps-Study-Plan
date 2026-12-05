@@ -776,6 +776,7 @@ pre {
   </footer>
 </div>
 
+<script src="stp-study.js"></script>
 <script>
 // ─── DATA ───
 const LINUX_COMMAND_NOTEBOOK = [
@@ -4743,11 +4744,14 @@ function renderTechView(tech) {
       <button class="tab-btn tech-tab-btn ${activeTechTab==='commands'?'active':''}" data-tab="commands">Commands</button>
       <button class="tab-btn tech-tab-btn ${activeTechTab==='resources'?'active':''}" data-tab="resources">Resources</button>
       <button class="tab-btn tech-tab-btn ${activeTechTab==='projects'?'active':''}" data-tab="projects">Projects</button>
+      ${tech.id === 'ccnp' || tech.id === 'encor' ? `<button class="tab-btn tech-tab-btn ${activeTechTab==='stp'?'active':''}" data-tab="stp">Advanced STP</button>` : ''}
       ${tech.questions ? `<button class="tab-btn tech-tab-btn ${activeTechTab==='exam'?'active':''}" data-tab="exam">Practice Exam</button>` : ''}
     </div>
   `;
 
-  if (activeTechTab === 'exam' && tech.questions) {
+  if (activeTechTab === 'stp' && (tech.id === 'ccnp' || tech.id === 'encor')) {
+    html += renderStpStudy();
+  } else if (activeTechTab === 'exam' && tech.questions) {
     html += renderCcnpExam(tech);
   } else if (activeTechTab === 'topics') {
     if(tech.questions) html += '<div class="tech-unified-panel"><div class="tech-unified-heading">Exam objective checklist</div><p style="font-size:13px;color:var(--txt-secondary)">Official domain weights and numbered objectives, paraphrased as study tasks. Open Resources for the Cisco blueprint. The original CCNP track contains supplemental operations labs. Hours are a suggested allocation, not a Cisco requirement.</p></div>';
