@@ -88,7 +88,7 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
     </section>
     <section class="tech-unified-panel" id="stp-agenda">
       <h3 class="tech-unified-heading">STP study agenda and demos</h3>
@@ -313,6 +313,71 @@ show ip interface brief
 show ip arp`)}
       <p><strong>Interpret the result.</strong> If the same trunk reports PVID inconsistency at the outage time, compare native VLAN and tagging directly. If multiple VLAN 102 MACs repeatedly move between the suspect access path and a trunk, trace the cables and check counters for a storm. If VLAN 105 stays forwarding and only routed traffic fails, check the SVI and ARP. A stable STP root does not rule out any of those faults.</p>
       <p>For an approved reproduction, capture these commands before enabling one suspect port, then immediately repeat them after it comes up. Restore its original state and confirm recovery. Record the exact local and peer VLAN IDs from the logs.</p>
+    </section>
+    <section class="tech-unified-panel" id="stp-field">
+      <h3 class="tech-unified-heading">Field runbook · Core, nine-switch stack, and copper switch</h3>
+      <p>Start with the VLAN 99 PVID event on the stack-to-copper trunk. Match its timestamp to the VLAN 105 outage. Then check whether enabling the suspect VLAN 102 port still interrupts VLAN 105 after the trunk is consistent.</p>
+      <details class="tech-command-category"><summary>1. Identify the STP mode and compare both ends of each trunk</summary>
+        <p>Start on core Te1/1/3 and stack Te1/1/4, then repeat on both ends of the stack-to-copper trunk. Substitute the actual local interface. Use the full trunk output to compare native VLAN and the allowed, active, and forwarding VLAN lists.</p>
+        ${code(`show spanning-tree summary
+show spanning-tree root
+show spanning-tree vlan 99
+show spanning-tree vlan 102
+show spanning-tree vlan 105
+show spanning-tree inconsistentports
+show interfaces trunk
+show interfaces Te1/1/4 switchport
+show etherchannel summary`)}
+        <p>PVST+ uses legacy convergence per VLAN, Rapid PVST+ uses rapid convergence per VLAN, and MSTP groups VLANs into instances. For MST, use <code>show spanning-tree mst configuration</code> and <code>show spanning-tree mst</code> to compare region settings and roles. Plan mode changes separately because they can trigger reconvergence.</p>
+      </details>
+      <details class="tech-command-category"><summary>2. Filter logs and configuration</summary>
+        <p>Use <code>include</code> to keep matching lines, <code>exclude</code> to remove them, <code>begin</code> to start at the first match, and <code>section</code> to show matching configuration sections. Within the expression, the pipe means OR.</p>
+        ${code(`show logging | include SPANTREE|PVID|NATIVE_VLAN
+show logging | include MACFLAP|MAC_MOVE|STORM
+show logging | include BPDUGUARD|LOOPGUARD|ROOTGUARD|ERR_DISABLE|UDLD
+show logging | include LINK-|LINEPROTO-|STACKMGR|LACP|EC-
+show logging | include Gi6/0/1|Te1/1/4|GigabitEthernet6/0/1|TenGigabitEthernet1/1/4
+show logging | exclude SYS-5-CONFIG_I
+show logging | begin SPANTREE
+show spanning-tree vlan 105 detail | include topology change|last change|from
+show running-config | section ^interface GigabitEthernet6/0/1$
+show interfaces Te1/1/4 | include rate|broadcast|CRC|drops|reset
+show interfaces status err-disabled`)}
+        <p>Repeat STP detail for VLAN 102. A rising topology-change count and the reported incoming interface help trace an active change. On the stack, run <code>show switch</code> and <code>show switch stack-ports summary</code> and correlate member or stack-link events with the outage.</p>
+      </details>
+      <details class="tech-command-category"><summary>3. Measure broadcasts and trace MAC moves</summary>
+        <p>On the stack, take two readings 5–10 seconds apart during the fault. Compare the increase in InBcastPkts on the suspect access port, the core uplink, and the copper trunk. Use Gi6/0/1 only if it is the isolated port.</p>
+        ${code(`show interfaces counters
+show interfaces counters errors
+show interfaces Gi6/0/1 | include rate|broadcast|multicast|CRC|drops
+show interfaces Te1/1/4 | include rate|broadcast|multicast|CRC|drops
+show mac address-table dynamic vlan 102
+show mac address-table dynamic vlan 105
+show mac address-table address aaaa.bbbb.cccc
+show logging | include MACFLAP|STORM|PVID
+show ip igmp snooping vlan 102
+show ip igmp snooping groups vlan 102`)}
+        <ul style="list-style:disc;padding-left:22px">
+          <li><strong>PVID event at the outage time.</strong> Check mode, native VLAN, tagging and, where applicable, BPDU handling over the Layer 2 transport.</li>
+          <li><strong>Many MAC moves plus rising broadcasts.</strong> Trace both interfaces for a patch loop, downstream bridge, or redundant link outside the EtherChannel. Isolate the confirmed edge path first.</li>
+          <li><strong>One MAC moves with steady broadcasts.</strong> Trace the logged MAC on each switch and check for a duplicate, endpoint bridge, or teaming issue.</li>
+          <li><strong>Broadcasts rise on one edge with stable MAC learning.</strong> Inspect the attached device and baseline normal broadcast rates before setting storm control.</li>
+          <li><strong>Topology changes align with link flaps or CRCs.</strong> Check the cable, optics, peer interface, and applicable stack links.</li>
+          <li><strong>Multicast rises with stable broadcast levels.</strong> Check membership and querier operation. The interface command <code>no ip igmp snooping tcn flood</code> controls multicast flooding after topology changes.</li>
+        </ul>
+        <p>On the core, use <code>show ip interface brief | include Vlan99|Vlan102|Vlan105</code>. If the SVI remains up/up and counters and STP stay steady, check <code>show ip arp</code> and <code>show processes cpu sorted</code>. Compare ping to the local SVI with ping to a known VLAN 105 peer.</p>
+      </details>
+      <details class="tech-command-category"><summary>4. Prevent recurrence and verify recovery</summary>
+        <p>Use the PortFast, BPDU Guard, Root Guard, Loop Guard, and UDLD examples above according to port role. On a confirmed host-facing port, use the following IOS XE syntax after measuring normal broadcast rates. Replace the threshold placeholders with measured values.</p>
+        ${code(`! Host-facing interface configuration
+storm-control broadcast level pps <rise-pps> <fall-pps>
+storm-control action trap
+! Verify in privileged EXEC
+show storm-control Gi6/0/1 broadcast`)}
+        <p>If one core should be root for all three VLANs, configure <code>spanning-tree vlan 99,102,105 priority 4096</code> on that core and use 8192 on the backup. Set competing access switches above 8192 for those VLANs. For a per-VLAN root design, set priorities separately on each core.</p>
+        <p>After correcting an err-disable cause, use <code>shutdown</code> and <code>no shutdown</code> on the affected interface. Root Guard and Loop Guard normally clear when their triggering condition clears. Verify inconsistent ports, err-disable status, STP roles, broadcast counter deltas, and ping to a known VLAN 105 peer.</p>
+      </details>
+      <p><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol-stp-8021d/221722-troubleshoot-mac-flaps-loop-on-cisco-cat.html" target="_blank" rel="noopener">Cisco MAC flap and Layer 2 loop troubleshooting</a></p>
     </section>
     <section class="tech-unified-panel">
       <h3 class="tech-unified-heading">Reference</h3>
