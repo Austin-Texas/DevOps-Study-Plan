@@ -295,6 +295,16 @@ SW1(config-if)# spanning-tree portfast
  interface when portfast is enabled, can cause temporary bridging loops.
  Use with CAUTION</pre></div>
         <p><strong>Why IOS displays this warning.</strong> The CLI is reminding you to verify what is connected to Gi0/1. PortFast starts forwarding as soon as the link comes up. If that link connects to a switch or bridge and creates a redundant Layer 2 path, frames can loop before STP converges. Use PortFast on the verified host link shown above. Keep normal STP behavior on inter-switch links, even when they operate in access mode.</p>
+        <h4>Verify operational PortFast on SW1 Gi0/1</h4>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">SW1# show spanning-tree interface g0/1 detail
+ Port 2 (GigabitEthernet0/1) of VLAN0001 is designated forwarding
+   Port path cost 4, Port priority 128, Port Identifier 128.2
+   The port is in the portfast edge mode
+   Link type is point-to-point by default
+   BPDU: sent 1272, received 0</pre></div>
+        <p>The edge-mode line confirms operational PortFast. Designated forwarding is the STP role and state. Point-to-point describes the link type, and the BPDU counters show that this edge port still sends BPDUs. The output above is an excerpt.</p>
+        <p>IOS can accept plain <code>spanning-tree portfast</code> on a trunk and report that it takes effect only in nontrunking mode. Verify operational mode with <code>show interfaces g0/1 switchport</code>. Explicit edge-trunk configuration is a separate option for a verified end device that needs VLAN tags.</p>
+        <p><strong>Edge mode</strong> gives host-facing ports immediate forwarding at link-up. <strong>Network mode</strong> is used for Bridge Assurance on supported switch-to-switch links. It does not give those links PortFast edge behavior.</p>
         <h4>Enable PortFast globally</h4>
         <p>The screenshot uses <code>spanning-tree portfast default</code> in global configuration mode. The IOS XE example below uses the explicit edge syntax. End hosts commonly use access links, and switch links carrying several VLANs use trunks. An inter-switch link can also be configured as an access link, so check what is connected before relying on the global default.</p>
         <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
