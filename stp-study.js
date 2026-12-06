@@ -305,6 +305,24 @@ SW1(config-if)# spanning-tree portfast
         <p>The edge-mode line confirms operational PortFast. Designated forwarding is the STP role and state. Point-to-point describes the link type, and the BPDU counters show that this edge port still sends BPDUs. The output above is an excerpt.</p>
         <p>IOS can accept plain <code>spanning-tree portfast</code> on a trunk and report that it takes effect only in nontrunking mode. Verify operational mode with <code>show interfaces g0/1 switchport</code>. Explicit edge-trunk configuration is a separate option for a verified end device that needs VLAN tags.</p>
         <p><strong>Edge mode</strong> gives host-facing ports immediate forwarding at link-up. <strong>Network mode</strong> is used for Bridge Assurance on supported switch-to-switch links. It does not give those links PortFast edge behavior.</p>
+        <h4>PortFast on an endpoint trunk</h4>
+        <p>Configure PortFast trunk explicitly on the switch interface when an endpoint needs multiple VLANs and cannot create a Layer 2 loop. Typical examples are a virtualization host with VMs in different VLANs and a router-on-a-stick using routed 802.1Q subinterfaces. Verify the hypervisor uplink design or router configuration for any bridging that could create another Layer 2 path. Keep normal STP on switch-to-switch trunks.</p>
+        <table style="width:100%;text-align:left">
+          <thead><tr><th scope="col">SW1 port</th><th scope="col">Connected device</th><th scope="col">Link</th></tr></thead>
+          <tbody>
+            <tr><td>Gi0/1</td><td>Router-on-a-stick</td><td>802.1Q edge trunk</td></tr>
+            <tr><td>Gi0/2</td><td>Workstation</td><td>Access edge port</td></tr>
+            <tr><td>Gi0/3</td><td>Virtualization host</td><td>802.1Q edge trunk</td></tr>
+          </tbody>
+        </table>
+        <p>On SW1, assuming Gi0/1 is already configured as a trunk, use the interface command below. Some IOS XE releases use <code>spanning-tree portfast edge trunk</code>. Use the syntax your switch lists with <code>spanning-tree portfast ?</code>.</p>
+        ${code(`configure terminal
+interface GigabitEthernet0/1
+ spanning-tree portfast trunk
+end
+show interfaces trunk
+show spanning-tree interface g0/1 detail`)}
+        <p>Look for <code>The port is in the portfast edge trunk mode</code> or the equivalent on your release. Verify Gi0/3 separately if configured. The global access-port default does not enable PortFast on operational trunks.</p>
         <h4>Enable PortFast globally</h4>
         <p>The screenshot uses <code>spanning-tree portfast default</code> in global configuration mode. The IOS XE example below uses the explicit edge syntax. End hosts commonly use access links, and switch links carrying several VLANs use trunks. An inter-switch link can also be configured as an access link, so check what is connected before relying on the global default.</p>
         <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
