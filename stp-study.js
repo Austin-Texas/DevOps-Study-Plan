@@ -323,6 +323,20 @@ end
 show interfaces trunk
 show spanning-tree interface g0/1 detail`)}
         <p>Look for <code>The port is in the portfast edge trunk mode</code> or the equivalent on your release. Verify Gi0/3 separately if configured. The global access-port default does not enable PortFast on operational trunks.</p>
+        <h4>PortFast syntax in the running configuration</h4>
+        <p>Some Catalyst IOS XE releases accept the older commands and display their explicit <code>edge</code> equivalents in the running configuration. Use CLI help to confirm which forms your switch supports.</p>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:left">
+          <thead><tr><th scope="col">Configuration mode</th><th scope="col">Command entered</th><th scope="col">Explicit form you may see</th></tr></thead>
+          <tbody>
+            <tr><td>Interface</td><td><code>spanning-tree portfast</code></td><td><code>spanning-tree portfast edge</code></td></tr>
+            <tr><td>Interface</td><td><code>spanning-tree portfast trunk</code></td><td><code>spanning-tree portfast edge trunk</code></td></tr>
+            <tr><td>Global</td><td><code>spanning-tree portfast default</code></td><td><code>spanning-tree portfast edge default</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>For the per-interface opt-out, the lab uses <code>spanning-tree portfast disable</code> without the <code>edge</code> keyword.</p>
+        ${code(`show running-config interface GigabitEthernet0/1
+show spanning-tree interface GigabitEthernet0/1 detail`)}
+        <p>The first command shows the configured syntax. The second verifies operational edge status. If the scoped running-config command is unavailable on your Packet Tracer switch, use <code>show running-config</code> and locate the interface stanza.</p>
         <h4>Enable PortFast globally</h4>
         <p>The screenshot uses <code>spanning-tree portfast default</code> in global configuration mode. The IOS XE example below uses the explicit edge syntax. End hosts commonly use access links, and switch links carrying several VLANs use trunks. An inter-switch link can also be configured as an access link, so check what is connected before relying on the global default.</p>
         <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
