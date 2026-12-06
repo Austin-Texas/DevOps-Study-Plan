@@ -1,0 +1,26 @@
+name: Restore full application index
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/restore-index.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore index from known-good revision
+        run: git show ecc954a17c7b3d664a6c7e4d424d0bf0b99e19d4:index.html > index.html
+      - name: Keep Root Guard addon loaded
+        run: sed -i '/<script src="stp-study.js"><\/script>/a <script src="stp-rootguard-addon.js"><\/script>' index.html
+      - name: Commit restoration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Restore full app and load compact STP addon"
+          git push
