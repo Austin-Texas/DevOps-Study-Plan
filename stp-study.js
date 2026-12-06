@@ -504,7 +504,12 @@ Gi0/2         Desg FWD 4         128.3    P2p Edge</pre></div>
       <article class="tech-command-category" style="padding:12px">
         <h4><strong>8. PortFast default</strong></h4>
         <p>A switch has host-facing access ports and ordinary switch-to-switch trunks with no interface overrides. Which inherit the global spanning-tree portfast default setting? A. Access ports B. Trunks C. Both D. Neither</p>
-        <details><summary>Reveal answer</summary><p>A. Eligible nontrunking ports inherit the setting. An ordinary operational trunk does not become an edge trunk by this command.</p></details>
+        <details><summary>Reveal answer</summary>
+          <p><strong>A. Access ports.</strong> With no interface overrides, eligible access ports inherit the global PortFast default. Operational trunks keep normal STP behavior.</p>
+          <p>PortFast lets a host-facing port begin forwarding immediately. In classic STP, listening and learning normally take 15 seconds each with default timers, for a total of 30 seconds for those two stages. Rapid STP convergence follows different rules.</p>
+          <p>Use PortFast on verified end-device ports, such as workstation or printer ports. A switch-to-switch link configured as an access port can also inherit the global default. Check how the port is used before enabling the default, and pair PortFast with BPDU Guard on host-facing ports.</p>
+          <p>To verify the global setting, use <code>show spanning-tree summary</code>. Check a specific port with <code>show spanning-tree interface &lt;port&gt; detail</code> and confirm its operational switchport mode with <code>show interfaces &lt;port&gt; switchport</code>.</p>
+        </details>
       </article>
       <article class="tech-command-category" style="padding:12px">
         <h4><strong>9. BPDU Guard, Root Guard, or Loop Guard</strong></h4>
