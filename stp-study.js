@@ -273,6 +273,18 @@ show spanning-tree interface fastethernet0/1 detail`)}
       </details>
       <details class="tech-command-category">
         <summary>Enable PortFast by default on access ports</summary>
+        <h4>PortFast quick summary</h4>
+        <p>With default classic STP timers, a port can spend <strong>15 seconds listening plus 15 seconds learning</strong> before forwarding. PortFast lets a verified edge port enter forwarding at link-up. Rapid STP convergence follows different rules.</p>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:left">
+          <thead><tr><th scope="col">Use case</th><th scope="col">Mode</th><th scope="col">Command</th></tr></thead>
+          <tbody>
+            <tr><td>One host-facing access port</td><td>Interface</td><td><code>spanning-tree portfast [edge]</code></td></tr>
+            <tr><td>Default for eligible nontrunking Layer 2 ports</td><td>Global</td><td><code>spanning-tree portfast [edge] default</code></td></tr>
+            <tr><td>Explicitly opt out on one port</td><td>Interface</td><td><code>spanning-tree portfast disable</code></td></tr>
+            <tr><td>One verified endpoint trunk</td><td>Interface</td><td><code>spanning-tree portfast [edge] trunk</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Brackets indicate syntax differences by release. Enter the supported form without brackets. Keep normal STP on inter-switch links, including links in access mode, because immediate forwarding can create a temporary Layer 2 loop. The global default applies to eligible access ports. Endpoint trunks require explicit per-port configuration.</p>
         <figure style="margin:12px 0">
           <div style="display:flex;align-items:center;gap:8px;text-align:center">
             <strong style="border:1px solid currentColor;border-radius:8px;padding:8px">SW1</strong>
