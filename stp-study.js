@@ -291,6 +291,19 @@ show spanning-tree interface GigabitEthernet6/0/1 detail
 show interfaces status err-disabled
 show logging | include BPDUGUARD|BPDU|ERR_DISABLE
 show errdisable recovery`)}
+        <h4>CLI and log examples</h4>
+        <p>These are two lab examples. The first configures BPDU Guard on SW1 Gi0/2. The second shows a separate event on Fa0/1.</p>
+        ${code(`! Interface configuration example
+configure terminal
+interface GigabitEthernet0/2
+ spanning-tree bpduguard enable
+end`)}
+        <p>For the global default on older IOS, run <code>spanning-tree portfast bpduguard default</code> in global configuration mode. This protects interfaces operating in PortFast mode. The explicit Gi0/2 configuration above protects that interface regardless of its PortFast setting.</p>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">%SPANTREE-2-BLOCK_BPDUGUARD: BPDU received on protected FastEthernet0/1
+%PM-4-ERR_DISABLE: bpduguard detected on Fa0/1
+%LINK-5-CHANGED: FastEthernet0/1 link state changed
+%LINEPROTO-5-UPDOWN: FastEthernet0/1 line protocol went down</pre></div>
+        <p>In this representative log sequence, <code>BLOCK_BPDUGUARD</code> identifies the trigger and <code>ERR_DISABLE</code> confirms why the interface stopped forwarding. The link and line-protocol messages report the resulting state change. Even if a link message says “administratively down,” use <code>show interfaces status err-disabled</code> and the BPDU Guard logs to confirm the cause.</p>
         <h4>Recover an affected port</h4>
         <p>Use the logs to identify the port and confirm the cause. Remove the unexpected bridge or correct the cabling before restoring the port. Then run the following on the affected switch and confirm that the interface returns to service without another BPDU Guard event.</p>
         ${code(`configure terminal
