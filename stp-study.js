@@ -398,6 +398,22 @@ Gi0/1         Desg FWD 4         128.2    Shr</pre></div>
         </ul>
       </details>
       <details class="tech-command-category">
+        <summary>Configure and verify a primary root for VLAN 1</summary>
+        <p>On SW3 in the PVST+ lab, use the root-primary command, then check VLAN 1 with <code>do show</code> while still in configuration mode.</p>
+        ${code(`configure terminal
+spanning-tree vlan 1 root primary
+do show spanning-tree vlan 1
+end`)}
+        <div class="code-block-wrap"><pre style="overflow-x:auto">VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24577
+             Address     cccc.cccc.cccc
+             This bridge is the root
+  Bridge ID  Priority    24577 (priority 24576 sys-id-ext 1)
+             Address     cccc.cccc.cccc</pre></div>
+        <p>In this example, Cisco selected a base priority of <strong>24576</strong>. The display adds the VLAN ID, so <strong>24576 + 1 = 24577</strong>. The selected base priority can depend on the existing root. Matching Root ID and Bridge ID plus <code>This bridge is the root</code> confirms SW3 won VLAN 1. Run <code>show spanning-tree vlan 1</code> on a neighboring switch to verify that it sees the same Root ID.</p>
+      </details>
+      <details class="tech-command-category">
         <summary>Example 2 · Site 1 has a primary and backup path for VLAN 102</summary>
         <div class="code-block-wrap"><pre style="overflow-x:auto">Site1#show spanning-tree vlan 102
 
