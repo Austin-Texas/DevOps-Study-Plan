@@ -88,7 +88,7 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-show-output">CLI output examples</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
     </section>
     <section class="tech-unified-panel" id="stp-agenda">
       <h3 class="tech-unified-heading">STP study agenda and demos</h3>
@@ -224,6 +224,57 @@ show interfaces status err-disabled`)}
 show spanning-tree vlan 102
 show spanning-tree interface fastethernet0/1 detail`)}
       <p>Run these on Site 1 to check the path-cost method, VLAN 102 root port and total root path cost, and the local interface cost. Use the actual interface name on your switch.</p>
+    </section>
+    <section class="tech-unified-panel" id="stp-show-output">
+      <h3 class="tech-unified-heading">Read show spanning-tree output</h3>
+      <p>These are representative IOS-style lab outputs. Use <code>show spanning-tree</code> for all active instances or add <code>vlan 1</code> to focus on one VLAN.</p>
+      <details class="tech-command-category" open>
+        <summary>Example 1 · SW1 is the VLAN 1 root</summary>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">SW1#show spanning-tree vlan 1
+
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     aaaa.aaaa.aaaa
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     aaaa.aaaa.aaaa
+
+Interface     Role Sts Cost      Prio.Nbr Type
+------------- ---- --- --------- -------- ----
+Gi0/0         Desg FWD 4         128.1    Shr
+Gi0/1         Desg FWD 4         128.2    Shr</pre></div>
+        <ul style="list-style:disc;padding-left:22px">
+          <li><strong>Root ID and Bridge ID.</strong> The root and local bridge IDs match. The explicit root message confirms SW1 is root for VLAN 1. Displayed priority 32769 is base priority 32768 plus VLAN ID 1.</li>
+          <li><strong>Timers.</strong> Hello is the interval between periodic BPDUs from the root in classic STP. Max Age controls how long stored BPDU information can remain valid. Forward Delay controls time spent in each of listening and learning in classic STP.</li>
+          <li><strong>Port fields.</strong> Desg FWD means designated and forwarding. Cost 4 is the local port cost, consistent with a 1 Gbps link using the short method. Prio.Nbr 128.1 is port priority 128 and port number 1. Shr indicates shared link type. P2p means point-to-point.</li>
+        </ul>
+      </details>
+      <details class="tech-command-category">
+        <summary>Example 2 · Site 1 has a primary and backup path for VLAN 102</summary>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">Site1#show spanning-tree vlan 102
+
+VLAN0102
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    4198
+             Address     aaaa.aaaa.aaaa
+             Cost        4
+             Port        1 (GigabitEthernet0/0)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32870  (priority 32768 sys-id-ext 102)
+             Address     cccc.cccc.cccc
+
+Interface     Role Sts Cost      Prio.Nbr Type
+------------- ---- --- --------- -------- ----
+Gi0/0         Root FWD 4         128.1    P2p
+Gi0/1         Altn BLK 4         128.2    P2p
+Gi0/2         Desg FWD 4         128.3    P2p Edge</pre></div>
+        <p>Core A wins with priority 4096 + 102 = 4198. Site 1 sends traffic toward the root through Gi0/0. Root ID Cost is cumulative. The interface table lists individual port costs. If Gi0/1 leads to Core B and Core B reaches Core A over another cost-4 link, the backup path costs 8 even though the Gi0/1 row shows 4. Altn BLK is the expected standby role here.</p>
+        <details><summary>Predict what happens when Gi0/0 goes down</summary><p>If the backup path is healthy, Gi0/1 becomes Root FWD and the cumulative root path cost rises to 8. Core A stays root. Verify with <code>show spanning-tree vlan 102</code> after convergence.</p></details>
+      </details>
     </section>
     <section class="tech-unified-panel" id="stp-labs">
       <h3 class="tech-unified-heading">Dual-core lab</h3>
