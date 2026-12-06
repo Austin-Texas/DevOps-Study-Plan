@@ -258,6 +258,20 @@ show spanning-tree interface fastethernet0/1 detail`)}
         <p>On two equal-cost links from the same switch, sender <code>64.2</code> beats <code>128.1</code>. With equal priority, <code>128.1</code> beats <code>128.2</code>. Read those values in the upstream switch's <code>Prio.Nbr</code> column. A Layer 2 EtherChannel appears as one logical STP port.</p>
       </details>
       <details class="tech-command-category">
+        <summary>Enable PortFast by default on access ports</summary>
+        <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
+        ${code(`configure terminal
+spanning-tree portfast edge default
+end
+show spanning-tree summary
+show spanning-tree interface Gi6/0/1 detail
+show spanning-tree interface Te1/1/4 detail
+show interfaces trunk`)}
+        <p>Older IOS releases may use <code>spanning-tree portfast default</code>. Use <code>spanning-tree portfast ?</code> in global configuration mode to check your switch. In the example, substitute a confirmed host port for Gi6/0/1 and the actual trunk for Te1/1/4. Verify the global default in the summary, the edge status on the host port, and the operational trunk mode on the uplink.</p>
+        <p>Use the global default on access switches where nontrunking ports connect to end devices. An inter-switch link configured as an access port can also inherit the default, so review those ports before enabling it. Pair PortFast with BPDU Guard on verified host-facing ports.</p>
+        <p>To remove the IOS XE global default, use <code>no spanning-tree portfast edge default</code> in global configuration mode.</p>
+      </details>
+      <details class="tech-command-category">
         <summary>Find the right command</summary>
         <dl>
           <dt><code>show spanning-tree summary</code></dt><dd>Find the active STP mode and path-cost method.</dd>
