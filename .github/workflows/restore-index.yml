@@ -1,4 +1,4 @@
-name: Restore full application index
+name: Integrate all Advanced STP modules
 on:
   workflow_dispatch:
   push:
@@ -7,20 +7,49 @@ on:
 permissions:
   contents: write
 jobs:
-  restore:
+  integrate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Restore index from known-good revision
-        run: git show ecc954a17c7b3d664a6c7e4d424d0bf0b99e19d4:index.html > index.html
-      - name: Keep Root Guard addon loaded
-        run: sed -i '/<script src="stp-study.js"><\/script>/a <script src="stp-rootguard-addon.js"><\/script>' index.html
-      - name: Commit restoration
+      - name: Preserve the current application and load every STP module
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('index.html')
+          html = path.read_text(encoding='utf-8')
+          modules = [
+              '<script src="stp-study.js"></script>',
+              '<script src="stp-rootguard-addon.js"></script>',
+              '<script src="stp-video-study-addon.js"></script>',
+          ]
+
+          # Remove duplicate module tags only. Preserve every other line and feature.
+          for tag in modules:
+              html = html.replace(tag, '')
+
+          block = '\n'.join(modules)
+          marker = '<script>\n// ─── DATA ───'
+          if marker not in html:
+              raise SystemExit('Main application script marker was not found; index.html was not changed.')
+
+          html = html.replace(marker, block + '\n' + marker, 1)
+          path.write_text(html, encoding='utf-8')
+          PY
+      - name: Verify all modules are present once
+        shell: bash
+        run: |
+          test "$(grep -c 'src="stp-study.js"' index.html)" -eq 1
+          test "$(grep -c 'src="stp-rootguard-addon.js"' index.html)" -eq 1
+          test "$(grep -c 'src="stp-video-study-addon.js"' index.html)" -eq 1
+      - name: Commit integration
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git diff --cached --quiet || git commit -m "Restore full app and load compact STP addon"
+          git diff --cached --quiet || git commit -m "Load every Advanced STP study module"
           git push
