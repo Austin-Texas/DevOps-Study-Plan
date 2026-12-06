@@ -526,6 +526,22 @@ Gi0/2         Desg FWD 4         128.3    P2p Edge</pre></div>
         <p>Your copper trunk reports a VLAN 99 PVID inconsistency. Which two show commands do you run first and where?</p>
         <details><summary>Reveal answer</summary><p>Run show interfaces trunk and show spanning-tree inconsistentports on both ends of the stack-to-copper trunk. Compare the operational native VLANs and affected interface. Check mode and tagging next.</p></details>
       </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>13. Protect a host-facing port from an unexpected switch</strong></h4>
+        <p>A user plugs a switch into a host-facing access port. Which optional STP feature shuts down that port if it receives a BPDU?</p>
+        <ol type="A" style="list-style:upper-alpha;padding-left:22px">
+          <li>PortFast</li><li>Loop Guard</li><li>Root Guard</li><li>BPDU Guard</li>
+        </ol>
+        <details><summary>Reveal answer</summary>
+          <p><strong>D. BPDU Guard.</strong> A received BPDU triggers err-disable on a protected host port, taking that link out of service and helping prevent a Layer 2 loop. A device that sends no BPDU will not trigger this protection.</p>
+          <ul style="list-style:disc;padding-left:22px">
+            <li><strong>PortFast</strong> lets a host-facing port begin forwarding quickly.</li>
+            <li><strong>Loop Guard</strong> reacts when a root or alternate port stops receiving expected BPDUs.</li>
+            <li><strong>Root Guard</strong> reacts to a superior BPDU that could change the path to the root.</li>
+          </ul>
+          <p>On a confirmed host port, use <code>spanning-tree bpduguard enable</code> in interface configuration mode. Verify a trip with <code>show interfaces status err-disabled</code> and <code>show logging | include BPDUGUARD|ERR_DISABLE</code>.</p>
+        </details>
+      </article>
     </section>
     <section class="tech-unified-panel" id="stp-labs">
       <h3 class="tech-unified-heading">Dual-core lab</h3>
