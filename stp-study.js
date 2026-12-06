@@ -317,6 +317,48 @@ show spanning-tree vlan 102`)}
         <p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/layer_2_3_commands.html" target="_blank" rel="noopener">Cisco Catalyst 9300 Layer 2 command reference</a></p>
       </details>
       <details class="tech-command-category">
+        <summary>Root Guard and Loop Guard</summary>
+        <dl>
+          <dt><strong>Root Guard</strong></dt>
+          <dd>Use it on a designated downlink where you never want the downstream switch to become the path to the root. A superior BPDU puts the affected instance into <code>root-inconsistent</code>. Forwarding can resume automatically when superior BPDUs stop.</dd>
+          <dt><strong>Loop Guard</strong></dt>
+          <dd>Use it on point-to-point switch links where a root or alternate port should keep receiving BPDUs. If expected BPDUs stop while the link stays up, STP places the affected instance into <code>loop-inconsistent</code> to prevent it from starting to forward. It recovers automatically when valid BPDUs return.</dd>
+        </dl>
+        <p>These are STP forwarding blocks. The physical interface can stay up. In PVST+ and Rapid PVST+, check the affected VLAN. In MST, a boundary-port inconsistency can affect multiple instances. Apply only one of these guards per interface.</p>
+        ${code(`! Core switch, designated downlink in this lab
+configure terminal
+interface TenGigabitEthernet1/1/3
+ spanning-tree guard root
+end
+
+! Access switch, upstream root or alternate link in this lab
+configure terminal
+interface TenGigabitEthernet1/1/4
+ spanning-tree guard loop
+end
+
+! Verify on each affected switch
+show spanning-tree inconsistentports
+show spanning-tree vlan 102
+show logging | include ROOTGUARD|LOOPGUARD|SPANTREE`)}
+        <p>Confirm the roles across the VLANs carried on each interface before choosing a guard. For Root Guard, trace the superior BPDU and check downstream root priorities. For Loop Guard, check BPDU reception, optics, and any intermediate Layer 2 transport. Verify that the inconsistent state clears after fixing the cause.</p>
+      </details>
+      <details class="tech-command-category">
+        <summary>Discover and verify STP modes</summary>
+        <p>Enter <code>spanning-tree mode ?</code> in global configuration mode to list the options supported by your switch or simulator.</p>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">SW1(config)#spanning-tree mode ?
+  mst         Multiple spanning tree mode
+  pvst        Per-VLAN spanning tree mode
+  rapid-pvst  Per-VLAN rapid spanning tree mode</pre></div>
+        <p>To select classic PVST+ in the lab, run the commands below. Choose <code>rapid-pvst</code> for Rapid PVST+, or <code>mst</code> for MSTP after planning the region settings. A mode change can reconverge spanning tree, so schedule it on a live network.</p>
+        ${code(`configure terminal
+spanning-tree mode pvst
+end
+show spanning-tree summary
+show spanning-tree vlan 102`)}
+        <p>For MST, verify with <code>show spanning-tree mst configuration</code> and <code>show spanning-tree mst</code>.</p>
+      </details>
+      <details class="tech-command-category">
         <summary>Find the right command</summary>
         <dl>
           <dt><code>show spanning-tree summary</code></dt><dd>Find the active STP mode and path-cost method.</dd>
