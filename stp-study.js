@@ -358,6 +358,19 @@ show spanning-tree summary
 show spanning-tree vlan 102`)}
         <p>For MST, verify with <code>show spanning-tree mst configuration</code> and <code>show spanning-tree mst</code>.</p>
       </details>
+      <details class="tech-command-category" id="stp-interface-tuning">
+        <summary>Per-VLAN interface cost and port priority</summary>
+        <p>On a PVST+ or Rapid PVST+ trunk, enter <code>spanning-tree vlan 1 ?</code> in interface configuration mode to see the <code>cost</code> and <code>port-priority</code> options. Replace Gi0/1 and VLAN 1 with the interface and VLAN in your lab.</p>
+        ${code(`configure terminal
+interface GigabitEthernet0/1
+ spanning-tree vlan 1 ?
+end`)}
+        <p><strong>Cost.</strong> The receiving switch adds the local port cost to the neighbor's advertised root path cost. On the downstream switch, try <code>spanning-tree vlan 1 cost 19</code> on one candidate uplink in a short-method lab and compare the total costs.</p>
+        <p><strong>Port priority.</strong> On the upstream switch, try <code>spanning-tree vlan 1 port-priority 64</code> on the link you want the downstream switch to prefer when total costs and sender bridge IDs tie. The downstream switch compares the sender's priority first, then its STP port number.</p>
+        ${code(`show spanning-tree vlan 1
+show spanning-tree interface GigabitEthernet0/1 detail`)}
+        <p>Check Cost and Prio.Nbr on the configured switch, then confirm Root FWD and Altn BLK on the downstream switch. Remove the respective override in interface mode with <code>no spanning-tree vlan 1 cost</code> or <code>no spanning-tree vlan 1 port-priority</code>.</p>
+      </details>
       <details class="tech-command-category">
         <summary>Find the right command</summary>
         <dl>
