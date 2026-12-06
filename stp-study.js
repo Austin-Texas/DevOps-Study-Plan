@@ -411,7 +411,10 @@ end`)}
              This bridge is the root
   Bridge ID  Priority    24577 (priority 24576 sys-id-ext 1)
              Address     cccc.cccc.cccc</pre></div>
-        <p>In this example, Cisco selected a base priority of <strong>24576</strong>. The display adds the VLAN ID, so <strong>24576 + 1 = 24577</strong>. The selected base priority can depend on the existing root. Matching Root ID and Bridge ID plus <code>This bridge is the root</code> confirms SW3 won VLAN 1. Run <code>show spanning-tree vlan 1</code> on a neighboring switch to verify that it sees the same Root ID.</p>
+        <p>In this example, Cisco selected a base priority of <strong>24576</strong>. The display adds the VLAN ID, so <strong>24576 + 1 = 24577</strong>. Matching Root ID and Bridge ID plus <code>This bridge is the root</code> confirms SW3 won VLAN 1. Run <code>show spanning-tree vlan 1</code> on a neighboring switch to verify that it sees the same Root ID.</p>
+        <h4>How Cisco chooses the root-primary priority</h4>
+        <p><code>spanning-tree vlan &lt;vlan-id&gt; root primary</code> sets the base priority to <strong>24576</strong> when that value makes the switch root. If the current root already has a base priority below 24576, Cisco attempts to set this switch one priority step lower (<strong>4096</strong>). For example, if the current VLAN 1 root has base priority <strong>20480</strong>, the command selects <strong>16384</strong>, displayed as <strong>16385</strong>. If a lower valid priority is unavailable, the command can fail. Verify the election after applying it.</p>
+        <p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/15-0_2_se/configuration/guide/scg3560/swstp.pdf#page=15" target="_blank" rel="noopener">Cisco STP root switch configuration</a></p>
       </details>
       <details class="tech-command-category">
         <summary>Example 2 · Site 1 has a primary and backup path for VLAN 102</summary>
