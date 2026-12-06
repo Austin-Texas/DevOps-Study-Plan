@@ -223,7 +223,9 @@ show interfaces status err-disabled`)}
       ${code(`show spanning-tree summary
 show spanning-tree vlan 102
 show spanning-tree interface fastethernet0/1 detail`)}
-      <p>Run these on Site 1 to check the path-cost method, VLAN 102 root port and total root path cost, and the local interface cost. Use the actual interface name on your switch.</p>
+      <h4>Find the path cost on Cisco IOS / IOS XE</h4>
+      <p>On the downstream switch, run <code>show spanning-tree vlan 102</code>. Read <strong>Cost</strong> under <strong>Root ID</strong> for the total cost of the selected path to the root. Read <strong>Cost</strong> in the interface table for each local port's own cost. On the root bridge itself, the total cost is 0 and Cisco may omit that field.</p>
+      <p>To calculate the candidate cost through an alternate port, run <code>show spanning-tree interface fastethernet0/2 detail</code> on the downstream switch. For VLAN 102, add <strong>designated path cost</strong> advertised by the neighbor to the local <strong>port path cost</strong>. Substitute your actual interface. For example, if the neighbor advertises 4 and the local port cost is 4, the candidate path costs 8.</p>
     </section>
     <section class="tech-unified-panel" id="stp-show-output">
       <h3 class="tech-unified-heading">Read show spanning-tree output</h3>
