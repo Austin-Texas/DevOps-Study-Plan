@@ -1,86 +1,61 @@
-/* Advanced STP Root Guard lifecycle lesson.
-   Load after stp-study.js, then call enhanceStpStudyWithRootGuard(). */
-function renderRootGuardLifecycleLesson() {
-  const cli = `configure terminal
+/* Compact Advanced STP Root Guard lesson. Load after stp-study.js. */
+function renderRootGuardLifecycleLesson(){
+ const cli=`! Provider boundary ports
+configure terminal
 interface GigabitEthernet0/2
  description Customer-facing Layer-2 boundary
  spanning-tree guard root
 end
 
+! Verify the violation and recovery
+show spanning-tree root
 show spanning-tree inconsistentports
 show spanning-tree interface GigabitEthernet0/2 detail
 show logging | include ROOTGUARD|SPANTREE`;
-  return `
-  <details class="stp-lesson" id="rootguard-lifecycle" open>
-    <summary><span>Root Guard lifecycle: normal, violation, and recovery</span><small>Interactive case</small></summary>
-    <div class="stp-lesson-body">
-      <p class="stp-text">Use the buttons to follow the same provider/customer topology through three stages. Root Guard belongs on the provider's designated ports facing switches outside the provider's control.</p>
-      <div class="stp-legend"><span class="stp-tag d">Green = forwarding</span><span class="stp-tag r">Blue = intended root path</span><span class="stp-tag b">Red = root-inconsistent</span></div>
-      <div class="rg-controls" role="group" aria-label="Root Guard diagram stage">
-        <button type="button" class="rg-btn active" data-rg-stage="normal">1. Intended root</button>
-        <button type="button" class="rg-btn" data-rg-stage="violation">2. Superior BPDU</button>
-        <button type="button" class="rg-btn" data-rg-stage="recovery">3. Automatic recovery</button>
-      </div>
-      <div class="stp-diagram rg-stage" data-rg-view="normal">
-        <svg viewBox="0 0 1100 430" aria-label="SW1 is the intended provider root and Root Guard is configured on SW2 and SW3 customer-facing ports">
-          <rect width="1100" height="430" rx="24" fill="#f8fafc"/><rect x="35" y="55" width="600" height="320" rx="32" fill="#ecfdf5" stroke="#86efac"/><rect x="680" y="55" width="385" height="320" rx="32" fill="#fff7d6" stroke="#fde68a"/>
-          <text x="335" y="38" text-anchor="middle" font-size="25" font-weight="900">Service Provider</text><text x="870" y="38" text-anchor="middle" font-size="25" font-weight="900">Customer</text>
-          <g font-family="Arial" font-weight="800"><rect x="90" y="125" width="130" height="68" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/><text x="155" y="153" text-anchor="middle">SW1</text><text x="155" y="177" text-anchor="middle" fill="#166534">ROOT</text><rect x="410" y="90" width="130" height="68" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="475" y="133" text-anchor="middle">SW2</text><rect x="410" y="285" width="130" height="68" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="475" y="328" text-anchor="middle">SW3</text><rect x="735" y="90" width="130" height="68" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="800" y="133" text-anchor="middle">SW4</text><rect x="735" y="285" width="130" height="68" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="800" y="328" text-anchor="middle">SW5</text><rect x="900" y="185" width="130" height="68" rx="15" fill="#fef08a" stroke="#eab308" stroke-width="4"/><text x="965" y="228" text-anchor="middle">SW6</text></g>
-          <g stroke="#475569" stroke-width="4"><line x1="220" y1="150" x2="410" y2="124"/><line x1="220" y1="180" x2="410" y2="319"/><line x1="475" y1="158" x2="475" y2="285" stroke-dasharray="10 8"/><line x1="540" y1="124" x2="735" y2="124"/><line x1="540" y1="319" x2="735" y2="319"/><line x1="865" y1="124" x2="900" y2="205"/><line x1="865" y1="319" x2="900" y2="235"/><line x1="800" y1="158" x2="800" y2="285" stroke-dasharray="10 8"/></g>
-          <text x="635" y="110" text-anchor="end" font-weight="900" fill="#dc2626">Root Guard on SW2 G0/2</text><text x="635" y="306" text-anchor="end" font-weight="900" fill="#dc2626">Root Guard on SW3 G0/2</text><text x="550" y="406" text-anchor="middle" font-size="17" fill="#334155">SW1 remains the intended provider root. Customer-facing provider ports are designated and forwarding.</text>
-        </svg>
-      </div>
-      <div class="stp-diagram rg-stage" data-rg-view="violation" hidden>
-        <svg viewBox="0 0 1100 430" aria-label="SW6 advertises a superior BPDU and provider boundary ports enter root-inconsistent">
-          <rect width="1100" height="430" rx="24" fill="#fff7ed"/><text x="550" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#b91c1c">Superior BPDU violation</text><rect x="80" y="105" width="210" height="110" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/><text x="185" y="150" text-anchor="middle" font-size="22" font-weight="900">Provider domain</text><text x="185" y="180" text-anchor="middle">SW1 is intended root</text><rect x="810" y="105" width="210" height="110" rx="20" fill="#fef08a" stroke="#eab308" stroke-width="4"/><text x="915" y="150" text-anchor="middle" font-size="22" font-weight="900">Customer SW6</text><text x="915" y="180" text-anchor="middle" fill="#b91c1c">advertises better BID</text><path d="M810 160 H605" stroke="#ef4444" stroke-width="8" marker-end="url(#rgArrow)"/><defs><marker id="rgArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ef4444"/></marker></defs><rect x="390" y="95" width="215" height="130" rx="22" fill="#fee2e2" stroke="#dc2626" stroke-width="5"/><text x="497" y="135" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">SW2/SW3 boundary</text><text x="497" y="170" text-anchor="middle" font-size="19" font-weight="900">ROOT-INCONSISTENT</text><text x="497" y="200" text-anchor="middle">No user traffic forwards</text><text x="550" y="285" text-anchor="middle" font-size="19" font-weight="800">The physical link may remain up. The affected VLAN or STP instance is blocked.</text><text x="550" y="325" text-anchor="middle" font-size="17">Root Guard does not accept SW6 as the provider root and does not normally err-disable the interface.</text><text x="550" y="370" text-anchor="middle" font-size="16" fill="#334155">Verify: show spanning-tree inconsistentports</text>
-        </svg>
-      </div>
-      <div class="stp-diagram rg-stage" data-rg-view="recovery" hidden>
-        <svg viewBox="0 0 1100 430" aria-label="Superior BPDUs stop and Root Guard automatically restores forwarding">
-          <rect width="1100" height="430" rx="24" fill="#f0fdf4"/><text x="550" y="48" text-anchor="middle" font-size="28" font-weight="900" fill="#166534">Automatic recovery</text><circle cx="225" cy="195" r="85" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/><text x="225" y="188" text-anchor="middle" font-size="22" font-weight="900">SW1</text><text x="225" y="216" text-anchor="middle">intended root</text><circle cx="875" cy="195" r="85" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/><text x="875" y="188" text-anchor="middle" font-size="22" font-weight="900">SW6 fixed</text><text x="875" y="216" text-anchor="middle">inferior BPDU</text><line x1="310" y1="195" x2="790" y2="195" stroke="#22c55e" stroke-width="10"/><text x="550" y="170" text-anchor="middle" font-size="20" font-weight="900" fill="#166534">Provider boundary forwarding restored</text><text x="550" y="285" text-anchor="middle" font-size="18">Recovery occurs after superior BPDUs stop and valid STP information is restored.</text><text x="550" y="325" text-anchor="middle" font-size="17">Do not use shutdown/no shutdown as the first response. Correct the root cause and verify the intended root.</text><text x="550" y="370" text-anchor="middle" font-size="16" fill="#334155">Verify root ID, port role, logs, and inconsistent-port state.</text>
-        </svg>
-      </div>
-      <div class="rg-explain" aria-live="polite"><strong>Stage 1:</strong> SW1 is the intended provider root. SW2 G0/2 and SW3 G0/2 are designated boundary ports protected by Root Guard.</div>
-      <div class="stp-grid"><article class="stp-card orange"><h4>Trigger</h4><p>A superior BPDU claims a better root Bridge ID on a Root Guard-enabled designated port.</p></article><article class="stp-card red"><h4>Result</h4><p>The affected VLAN or STP instance enters root-inconsistent. Data frames do not forward across that instance.</p></article><article class="stp-card green"><h4>Recovery</h4><p>When superior BPDUs stop, the switch automatically restores the port for the affected instance after STP information is valid again.</p></article></div>
-      <div class="stp-callout"><strong>Professor correction:</strong> Root Guard reacts to <em>superior</em> BPDUs, not every BPDU. The interface is not normally administratively shut down or placed into BPDU Guard-style err-disabled state.</div>
-      <div class="code-block-wrap"><div class="code-block-header"><span class="code-block-lang">Cisco IOS / IOS XE</span><button class="copy-btn">Copy</button></div><pre>${escapeHtml(cli)}</pre></div>
-      <div class="stp-quiz"><strong>Check your understanding: Where should Root Guard be placed in this diagram?</strong><details><summary>Reveal answer</summary><p class="stp-answer">On SW2 G0/2 and SW3 G0/2, the provider-controlled designated ports facing the customer domain. Do not place Root Guard on a port that must legitimately become the root port toward the intended root.</p></details></div>
-    </div>
-  </details>`;
-}
+ const stage=(name,title,left,center,right,note)=>`<section class="rg-view" data-rg-view="${name}" ${name==='normal'?'':'hidden'}><h4>${title}</h4><div class="rg-flow"><div class="rg-box provider">${left}</div><span class="rg-arrow">→</span><div class="rg-box ${name==='violation'?'blocked':'boundary'}">${center}</div><span class="rg-arrow">→</span><div class="rg-box customer">${right}</div></div><p>${note}</p></section>`;
+ return `<details class="stp-lesson" id="rootguard-lifecycle"><summary><span>10. Root Guard lifecycle and design decisions</span><small>Interactive compact lesson</small></summary><div class="stp-body">
+ <p><b>Design goal:</b> Keep the intended root bridge inside the provider-controlled LAN. Place Root Guard on designated boundary ports facing switches outside your control. Choose the root based on traffic flow, latency, congestion, stability, and reliability, not only the lowest possible priority.</p>
+ <div class="rg-controls" role="group" aria-label="Root Guard lesson state"><button type="button" class="rg-btn active" data-rg-stage="normal">1. Normal</button><button type="button" class="rg-btn" data-rg-stage="violation">2. Violation</button><button type="button" class="rg-btn" data-rg-stage="recovery">3. Recovery</button></div>
+ ${stage('normal','Normal operation','SW1<br><small>intended provider root</small>','SW2/SW3 G0/2<br><small>Root Guard enabled</small>','SW6<br><small>customer switch</small>','Provider boundary ports are designated and forwarding. SW1 remains the root.')}
+ ${stage('violation','Superior BPDU violation','SW1<br><small>still intended root</small>','ROOT-INCONSISTENT<br><small>affected VLAN blocked</small>','SW6<br><small>advertises lower BID</small>','The physical interface may remain up. The affected VLAN or STP instance stops forwarding. This is not BPDU Guard err-disable.')}
+ ${stage('recovery','Automatic recovery','SW1<br><small>provider root</small>','FORWARDING RESTORED<br><small>inconsistency cleared</small>','SW6 fixed<br><small>superior BPDU stopped</small>','After the superior BPDUs stop and valid STP information returns, Root Guard automatically restores the affected instance.')}
+ <div class="stp-grid"><article class="stp-card good"><h4>Root selection</h4><p>Place the primary root near the traffic center. Configure a deliberate secondary root for predictable failure behavior.</p></article><article class="stp-card warn"><h4>Trigger</h4><p>A Root Guard-enabled designated port receives a superior BPDU claiming a better Bridge ID.</p></article><article class="stp-card bad"><h4>Result</h4><p>Cisco output can show BKN and ROOT_Inc. BKN means broken and ROOT_Inc means root-inconsistent.</p></article></div>
+ <details class="stp-code"><summary>Configuration and verification commands</summary><div class="code-block-wrap"><div class="code-block-header"><span class="code-block-lang">Cisco IOS / IOS XE</span><button class="copy-btn">Copy</button></div><pre>${escapeHtml(cli)}</pre></div></details>
+ <div class="stp-output">%SPANTREE-2-ROOTGUARD_BLOCK: Root guard blocking port GigabitEthernet0/2 on VLAN0010.
+Gi0/2  Desg BKN*4  128.3  P2p *ROOT_Inc
 
-function enhanceStpStudyWithRootGuard() {
-  if (typeof renderStpStudy !== 'function' || renderStpStudy.__rootGuardEnhanced) return;
-  const original = renderStpStudy;
-  const enhanced = function () {
-    const html = original();
-    const marker = "<a href=\"#cli\">8 · CLI workflow</a>";
-    const indexed = html.replace(marker, "<a href=\"#rootguard-lifecycle\">8 · Root Guard lifecycle</a>" + marker.replace('8 ·','9 ·'));
-    return indexed + renderRootGuardLifecycleLesson();
-  };
-  enhanced.__rootGuardEnhanced = true;
-  renderStpStudy = enhanced;
+%SPANTREE-2-ROOTGUARD_UNBLOCK: Root guard unblocking port GigabitEthernet0/2 on VLAN0010.
+Gi0/2  Desg FWD 4   128.3  P2p</div>
+ <div class="stp-callout"><b>Troubleshooting method:</b> Confirm the intended root, identify the switch advertising the superior BPDU, correct the external priority or cabling, then verify that the inconsistent-port entry clears automatically. Do not remove Root Guard simply to restore traffic.</div>
+ <div class="stp-quiz"><b>Knowledge check: Why is setting every internal root priority to 0 not a complete design?</b><details><summary>Reveal answer</summary><p class="stp-answer">Root placement must also support optimal traffic flow and predictable redundancy. At an external Layer 2 boundary, Root Guard enforces that design when the neighboring switch is outside your administrative control.</p></details></div>
+ </div></details>`;
 }
-
+function enhanceStpStudyWithRootGuard(){
+ if(typeof renderStpStudy!=='function'||renderStpStudy.__rootGuardEnhanced)return;
+ const original=renderStpStudy;
+ renderStpStudy=function(){return original()+renderRootGuardLifecycleLesson();};
+ renderStpStudy.__rootGuardEnhanced=true;
+}
 enhanceStpStudyWithRootGuard();
-
-document.addEventListener('click', function (event) {
-  const button = event.target.closest('[data-rg-stage]');
-  if (!button) return;
-  const lesson = button.closest('#rootguard-lifecycle');
-  if (!lesson) return;
-  const stage = button.dataset.rgStage;
-  lesson.querySelectorAll('[data-rg-stage]').forEach(item => item.classList.toggle('active', item === button));
-  lesson.querySelectorAll('[data-rg-view]').forEach(view => { view.hidden = view.dataset.rgView !== stage; });
-  const text = {
-    normal: '<strong>Stage 1:</strong> SW1 is the intended provider root. SW2 G0/2 and SW3 G0/2 are designated boundary ports protected by Root Guard.',
-    violation: '<strong>Stage 2:</strong> SW6 sends a superior BPDU. The protected provider VLAN or instance enters root-inconsistent and stops forwarding across the boundary.',
-    recovery: '<strong>Stage 3:</strong> After SW6 stops advertising a superior root, Root Guard automatically allows the affected instance to return to normal STP operation.'
-  };
-  lesson.querySelector('.rg-explain').innerHTML = text[stage];
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-rg-stage]'); if(!button)return;
+ const lesson=button.closest('#rootguard-lifecycle'); if(!lesson)return;
+ const stage=button.dataset.rgStage;
+ lesson.querySelectorAll('[data-rg-stage]').forEach(x=>x.classList.toggle('active',x===button));
+ lesson.querySelectorAll('[data-rg-view]').forEach(x=>x.hidden=x.dataset.rgView!==stage);
 });
-
-(function addRootGuardStyles(){
-  if (document.getElementById('rg-addon-style')) return;
-  const s=document.createElement('style');s.id='rg-addon-style';s.textContent='.rg-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.rg-btn{border:1px solid var(--border);background:var(--bg-elevated);color:var(--txt-primary);padding:10px 13px;border-radius:999px;font-weight:800;cursor:pointer}.rg-btn.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9}.rg-explain{padding:14px;border-radius:13px;background:var(--accent-light);color:var(--txt-secondary);line-height:1.6;margin:12px 0}.rg-stage[hidden]{display:none!important}';document.head.appendChild(s);
+(function addCompactStpStyles(){
+ if(document.getElementById('stp-compact-global'))return;
+ const style=document.createElement('style'); style.id='stp-compact-global'; style.textContent=`
+ /* Global compact sizing for every visual in Advanced STP. */
+ #content-area .stp-map,#content-area .stp-diagram,#content-area .rg-view{width:min(100%,620px)!important;max-width:620px!important;margin:10px auto!important;box-sizing:border-box!important;overflow:hidden!important}
+ #content-area .stp-map img,#content-area .stp-diagram img,#content-area .stp-map svg,#content-area .stp-diagram svg,#content-area #rootguard-lifecycle svg{display:block!important;width:100%!important;max-width:620px!important;height:auto!important;max-height:310px!important;object-fit:contain!important;margin:auto!important}
+ #content-area .stp-net{min-height:84px!important;gap:7px!important;padding:4px!important}
+ #content-area .stp-switch{width:88px!important;min-height:52px!important;padding:7px!important;font-size:12px!important}
+ #content-area .stp-link{width:38px!important}
+ .rg-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0}.rg-btn{border:1px solid var(--border);background:var(--bg-elevated);color:var(--txt-primary);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer}.rg-btn.active{background:var(--accent);border-color:var(--accent);color:white}
+ .rg-view{padding:10px;border:1px solid var(--border);border-radius:13px;background:var(--bg-section)}.rg-view[hidden]{display:none!important}.rg-view h4{text-align:center;margin:0 0 8px;color:var(--txt-primary)}.rg-view>p{font-size:12px;line-height:1.55;margin:8px 0 0;color:var(--txt-secondary)}
+ .rg-flow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:4px}.rg-box{padding:10px 6px;border:3px solid #2563eb;border-radius:12px;text-align:center;background:#dbeafe;color:#0f172a;font-size:12px;font-weight:850;min-width:0}.rg-box small{font-size:9px;font-weight:600}.rg-box.provider{border-color:#16a34a;background:#dcfce7}.rg-box.customer{border-color:#eab308;background:#fef9c3}.rg-box.blocked{border-color:#dc2626;background:#fee2e2}.rg-arrow{text-align:center;font-size:20px;font-weight:900;color:#64748b}
+ @media(max-width:700px){#content-area .stp-map,#content-area .stp-diagram,#content-area .rg-view{max-width:100%!important}.rg-flow{grid-template-columns:1fr}.rg-arrow{transform:rotate(90deg)}#content-area .stp-switch{width:78px!important}.rg-box{padding:8px}}
+ `; document.head.appendChild(style);
 })();
