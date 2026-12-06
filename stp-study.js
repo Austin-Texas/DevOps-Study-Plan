@@ -88,7 +88,110 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-theory">Protocol and election</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a></p>
+    </section>
+    <section class="tech-unified-panel" id="stp-agenda">
+      <h3 class="tech-unified-heading">STP study agenda and demos</h3>
+      <details class="tech-command-category">
+        <summary>1. Introduction, port states, and convergence</summary>
+        <p>Redundant Layer 2 paths can circulate broadcast and unknown-unicast frames and destabilize MAC learning. Switches exchange BPDUs to elect a root and keep a loop-free forwarding topology.</p>
+        <p>Classic STP uses blocking, listening, learning, forwarding, and disabled. Listening processes BPDUs. Learning also learns source MAC addresses. RSTP combines blocking, listening, and disabled into discarding. A port's role describes its place in the topology. Its state controls learning and forwarding.</p>
+        <p>Default classic timers are hello 2 s, max age 20 s, and forward delay 15 s. A directly detected failure can still require about 30 s when a backup must pass listening and learning. Loss of BPDUs while the link stays up can add up to 20 s of aging. Rapid modes can converge much faster on eligible point-to-point links, with actual recovery depending on failure detection and topology.</p>
+        ${code(`show spanning-tree summary
+show spanning-tree vlan 102 detail
+show spanning-tree interface fastethernet0/1 detail
+show logging | include SPANTREE|LINEPROTO|LINK`)}
+        <p>Use the four-switch class exercise below. Mark each link's two port roles before checking the answer. Then compare the first successful ping after removing a site uplink in each mode.</p>
+        <details><summary>Q&amp;A checkpoint</summary><p>Why can a link that stays electrically up take longer to recover? The switch may need to age out previously received BPDU information before changing roles.</p></details>
+      </details>
+      <details class="tech-command-category">
+        <summary>2. CST and PVST+ theory, with a PVST+ demo</summary>
+        <p>A Common Spanning Tree (CST) provides one topology across VLANs. PVST+ builds a separate tree per VLAN, allowing the same trunk to forward for VLAN 102 and block for VLAN 99. In MST, the CIST connects regions and legacy bridges into one common topology while instances optimize paths inside a region.</p>
+        <p>After building the dual-core lab below, apply the mode on all four switches in an isolated lab. Keep Core A as VLAN 102 root and Core B as VLAN 99 root. Check both site uplinks and record VLAN 102 recovery after shutting Site 1 Fa0/1. Bring it back up before the next demo.</p>
+        ${code(`configure terminal
+spanning-tree mode pvst
+end
+show spanning-tree vlan 99
+show spanning-tree vlan 102
+show spanning-tree vlan 102 detail`)}
+      </details>
+      <details class="tech-command-category">
+        <summary>3. MSTP theory and demo</summary>
+        <p>MSTP maps VLAN groups to instances. Unmapped VLANs stay in instance 0, the Internal Spanning Tree within a region. The name, revision, and entire mapping must match. A revision number does not propagate configuration.</p>
+        <p>Run this on all four switches in an isolated IOS XE lab that supports MST. Then use the two core priority blocks on their respective devices.</p>
+        ${code(`configure terminal
+spanning-tree mst configuration
+ name CCNP-LAB
+ revision 1
+ instance 1 vlan 102
+ instance 2 vlan 99
+ exit
+spanning-tree mode mst
+end
+
+! Core A
+configure terminal
+spanning-tree mst 1 priority 4096
+spanning-tree mst 2 priority 8192
+end
+
+! Core B
+configure terminal
+spanning-tree mst 1 priority 8192
+spanning-tree mst 2 priority 4096
+end
+
+! Verify on all four switches
+show spanning-tree mst configuration
+show spanning-tree mst 1
+show spanning-tree mst 2
+show spanning-tree mst interface fastethernet0/1`)}
+        <p>Expect Core A to root instance 1 and Core B to root instance 2. Change Site 2's revision to 2 in MST configuration mode and inspect the resulting boundary. Restore revision 1, then restore the baseline mode on every switch with <code>spanning-tree mode rapid-pvst</code>.</p>
+      </details>
+      <details class="tech-command-category">
+        <summary>4. Rapid PVST+ theory and demo</summary>
+        <p>Rapid PVST+ runs RSTP per VLAN. Proposal and agreement can move eligible point-to-point links to forwarding quickly. An alternate port provides a backup path. A neighbor running classic STP can limit rapid behavior on that link.</p>
+        <p>Set all four switches back to Rapid PVST+. Repeat the same Site 1 Fa0/1 failure from the PVST+ demo and compare packet loss and role changes. Restore the interface with <code>no shutdown</code>.</p>
+        ${code(`configure terminal
+spanning-tree mode rapid-pvst
+end
+show spanning-tree vlan 102
+show spanning-tree interface fastethernet0/2 detail
+show spanning-tree vlan 102 detail`)}
+        <details><summary>Q&amp;A checkpoint</summary><p>Does Core A stop being root when only Site 1's direct uplink fails? No. It remains reachable through Core B, and the site selects a new root port.</p></details>
+      </details>
+      <details class="tech-command-category">
+        <summary>5. PortFast, UplinkFast, BackboneFast, and BPDU protections</summary>
+        <ul style="list-style:disc;padding-left:22px">
+          <li><strong>PortFast</strong> moves a verified end-host edge port directly to forwarding.</li>
+          <li><strong>UplinkFast</strong> is a legacy PVST+ feature for directly detected uplink failure on an access switch with a redundant path. It applies switch-wide and can alter bridge priority and port costs.</li>
+          <li><strong>BackboneFast</strong> is a legacy PVST+ feature for indirect failures. It uses Root Link Query to avoid waiting for the full max-age interval in eligible cases. Test it only in a separate supported legacy topology, with the feature enabled throughout that topology.</li>
+          <li><strong>BPDU Guard</strong> can err-disable an edge port receiving a BPDU. <strong>BPDU Filter</strong> changes BPDU handling. The global PortFast default reverts to normal STP behavior on receiving a BPDU. A forced interface filter suppresses sending and receiving BPDUs and can permit a loop. Keep forced filtering off redundant links and KG paths.</li>
+          <li><strong>Root Guard</strong> reacts to superior BPDUs on a designated link. <strong>Loop Guard</strong> reacts when expected BPDUs stop arriving on a root or alternate path. See the protection commands and recovery checks in Troubleshooting.</li>
+        </ul>
+        ${code(`! Legacy PVST+ access switch only, where supported
+spanning-tree uplinkfast
+no spanning-tree uplinkfast
+
+! Legacy PVST+ switches, where supported
+spanning-tree backbonefast
+no spanning-tree backbonefast
+
+! BPDU Filter syntax reference, global configuration
+spanning-tree portfast bpdufilter default
+no spanning-tree portfast bpdufilter default
+
+! Forced BPDU Filter syntax reference, interface configuration
+spanning-tree bpdufilter enable
+no spanning-tree bpdufilter
+
+! Verification in privileged EXEC
+show spanning-tree summary
+show spanning-tree inconsistentports
+show interfaces status err-disabled`)}
+        <p>The paired commands show enable and rollback syntax. Use <code>spanning-tree ?</code> and <code>spanning-tree mode ?</code> to check the model. Rapid PVST+ and MSTP provide their own convergence mechanisms. Packet Tracer support for optional and legacy commands varies.</p>
+        <p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3560/software/release/15-0_2_se/configuration/guide/scg3560/swstpopt.html" target="_blank" rel="noopener">Cisco optional spanning-tree features and legacy commands</a></p>
+      </details>
     </section>
     <section class="tech-unified-panel" id="stp-theory">
       <h3 class="tech-unified-heading">Protocol and election</h3>
