@@ -88,7 +88,7 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-show-output">CLI output examples</a> · <a href="#stp-quiz">Practice quiz</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-toolkit">Toolkit</a> · <a href="#stp-show-output">CLI output examples</a> · <a href="#stp-quiz">Practice quiz</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
     </section>
     <section class="tech-unified-panel" id="stp-agenda">
       <h3 class="tech-unified-heading">STP study agenda and demos</h3>
@@ -226,6 +226,48 @@ show spanning-tree interface fastethernet0/1 detail`)}
       <h4>Find the path cost on Cisco IOS / IOS XE</h4>
       <p>On the downstream switch, run <code>show spanning-tree vlan 102</code>. Read <strong>Cost</strong> under <strong>Root ID</strong> for the total cost of the selected path to the root. Read <strong>Cost</strong> in the interface table for each local port's own cost. On the root bridge itself, the total cost is 0 and Cisco may omit that field.</p>
       <p>To calculate the candidate cost through an alternate port, run <code>show spanning-tree interface fastethernet0/2 detail</code> on the downstream switch. For VLAN 102, add <strong>designated path cost</strong> advertised by the neighbor to the local <strong>port path cost</strong>. Substitute your actual interface. For example, if the neighbor advertises 4 and the local port cost is 4, the candidate path costs 8.</p>
+    </section>
+    <section class="tech-unified-panel" id="stp-toolkit">
+      <h3 class="tech-unified-heading">Spanning Tree Toolkit</h3>
+      <details class="tech-command-category" open>
+        <summary>Compare candidate root paths</summary>
+        <p>Compare two ports receiving BPDUs for the same root in the same VLAN. Enter each local port cost and the designated path cost from the neighbor. Find both values with <code>show spanning-tree interface &lt;uplink&gt; detail</code>.</p>
+        <form onsubmit="return false" oninput="updateStpPathComparison(this)">
+          <fieldset>
+            <legend>Path A</legend>
+            <label>Neighbor cost <input type="number" name="neighborA" min="0" max="4294967295" step="1" required value="0"></label>
+            <label>Local cost <input type="number" name="localA" min="1" max="200000000" step="1" required value="19"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Path B</legend>
+            <label>Neighbor cost <input type="number" name="neighborB" min="0" max="4294967295" step="1" required value="4"></label>
+            <label>Local cost <input type="number" name="localB" min="1" max="200000000" step="1" required value="4"></label>
+          </fieldset>
+          <output name="result" aria-live="polite">Path A costs 19. Path B costs 8 and wins on cost.</output>
+        </form>
+      </details>
+      <details class="tech-command-category">
+        <summary>Resolve a root-port tie</summary>
+        <ol style="list-style:decimal;padding-left:22px">
+          <li>Compare the advertised root IDs. The lower root ID wins.</li>
+          <li>For the same root, compare the total path costs. The lower cost wins.</li>
+          <li>If the costs tie, compare the sender bridge IDs.</li>
+          <li>If the sender bridge IDs tie, compare the sender port IDs. Compare priority first, then STP port number.</li>
+          <li>If still tied, compare the local receiving port IDs.</li>
+        </ol>
+        <p>On two equal-cost links from the same switch, sender <code>64.2</code> beats <code>128.1</code>. With equal priority, <code>128.1</code> beats <code>128.2</code>. Read those values in the upstream switch's <code>Prio.Nbr</code> column. A Layer 2 EtherChannel appears as one logical STP port.</p>
+      </details>
+      <details class="tech-command-category">
+        <summary>Find the right command</summary>
+        <dl>
+          <dt><code>show spanning-tree summary</code></dt><dd>Find the active STP mode and path-cost method.</dd>
+          <dt><code>show spanning-tree vlan 102</code></dt><dd>Find the root ID, selected root port, cumulative cost, and per-port roles and costs in PVST+ or Rapid PVST+.</dd>
+          <dt><code>show spanning-tree interface &lt;uplink&gt; detail</code></dt><dd>Read local port cost, designated path cost, and BPDU counters on a candidate uplink.</dd>
+          <dt><code>show spanning-tree inconsistentports</code></dt><dd>Check for inconsistent ports. For a PVID fault, compare <code>show interfaces trunk</code> on both link ends.</dd>
+          <dt><code>show spanning-tree mst configuration</code></dt><dd>Find the MST instance for the affected VLAN, then run <code>show spanning-tree mst &lt;instance&gt;</code> to check its tree.</dd>
+        </dl>
+        <p><a href="#stp-field">Open the field runbook for logs, broadcast counters, and MAC flaps</a>.</p>
+      </details>
     </section>
     <section class="tech-unified-panel" id="stp-show-output">
       <h3 class="tech-unified-heading">Read show spanning-tree output</h3>
@@ -520,4 +562,18 @@ show storm-control Gi6/0/1 broadcast`)}
       <h3 class="tech-unified-heading">Reference</h3>
       <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-13/configuration_guide/lyr2/b_1713_lyr2_9300_cg.pdf" target="_blank" rel="noopener">Cisco Catalyst 9300 IOS XE Layer 2 Configuration Guide</a>
     </section>`;
+}
+
+function updateStpPathComparison(form) {
+  const { neighborA, localA, neighborB, localB, result } = form.elements;
+  if (![neighborA, localA, neighborB, localB].every(input => input.validity.valid)) {
+    result.value = 'Enter a valid whole-number cost in each field.';
+    return;
+  }
+  const costA = neighborA.valueAsNumber + localA.valueAsNumber;
+  const costB = neighborB.valueAsNumber + localB.valueAsNumber;
+  const decision = costA === costB
+    ? 'Costs tie. Compare sender bridge IDs, then sender port IDs.'
+    : (costA < costB ? 'Path A' : 'Path B') + ' wins on cost.';
+  result.value = 'Path A costs ' + costA + '. Path B costs ' + costB + '. ' + decision;
 }
