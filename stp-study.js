@@ -88,7 +88,7 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
     </section>
     <section class="tech-unified-panel" id="stp-agenda">
       <h3 class="tech-unified-heading">STP study agenda and demos</h3>
@@ -204,6 +204,26 @@ show interfaces status err-disabled`)}
         <li><strong>Follow topology changes.</strong> Classic STP signals a topology change toward the root. RSTP propagates topology change information in its BPDUs. Check the last change and counter deltas alongside MAC learning and packet loss.</li>
         <li><strong>Compare modes.</strong> PVST+ and Rapid PVST+ maintain a tree per VLAN. MST maps groups of VLANs to instances. MST region members need matching names, revisions, and VLAN-to-instance maps. Inspect the common tree and instance roots at region boundaries.</li>
       </ol>
+    </section>
+    <section class="tech-unified-panel" id="stp-path-cost">
+      <h3 class="tech-unified-heading">STP path cost</h3>
+      <p>These are default individual Ethernet port costs for the <strong>short</strong> path-cost method. Check the switch's method and interface cost before calculating a path. The long method uses a different scale.</p>
+      <table style="width:100%;text-align:left">
+        <caption style="text-align:left">Default STP short path costs by link speed</caption>
+        <thead><tr><th scope="col">Link speed</th><th scope="col">Short cost</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10 Mbps</th><td>100</td></tr>
+          <tr><th scope="row">100 Mbps</th><td>19</td></tr>
+          <tr><th scope="row">1 Gbps</th><td>4</td></tr>
+          <tr><th scope="row">10 Gbps</th><td>2</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Calculate each candidate path.</strong> Add the receiving port's cost to the root path cost advertised in the neighbor's BPDU. Compare paths to the same root. Lower total cost wins. If costs tie, compare sender bridge ID, sender port ID, then local receiving port ID.</p>
+      <p><strong>VLAN 102 example.</strong> Core A is root. Site 1's direct 100 Mbps uplink to Core A costs 19. If both the Site 1 → Core B and Core B → Core A links are 1 Gbps, the path through Core B costs 4 + 4 = 8. Site 1 chooses its uplink to Core B as its root port.</p>
+      ${code(`show spanning-tree summary
+show spanning-tree vlan 102
+show spanning-tree interface fastethernet0/1 detail`)}
+      <p>Run these on Site 1 to check the path-cost method, VLAN 102 root port and total root path cost, and the local interface cost. Use the actual interface name on your switch.</p>
     </section>
     <section class="tech-unified-panel" id="stp-labs">
       <h3 class="tech-unified-heading">Dual-core lab</h3>
