@@ -317,6 +317,27 @@ show spanning-tree interface Te1/1/4 detail
 show interfaces trunk`)}
         <p>Older IOS releases may use <code>spanning-tree portfast default</code>. Use <code>spanning-tree portfast ?</code> in global configuration mode to check your switch. In the example, substitute a confirmed host port for Gi6/0/1 and the actual trunk for Te1/1/4. Verify the global default in the summary, the edge status on the host port, and the operational trunk mode on the uplink.</p>
         <p>Use the global default on access switches where nontrunking ports connect to end devices. An inter-switch link configured as an access port can also inherit the default, so review those ports before enabling it. Pair PortFast with BPDU Guard on verified host-facing ports.</p>
+        <h4>Compare access ports and trunks on two switches</h4>
+        <table style="width:100%;text-align:left">
+          <thead><tr><th scope="col">Port or link</th><th scope="col">Operational mode</th><th scope="col">Global PortFast result</th></tr></thead>
+          <tbody>
+            <tr><td>SW1 and SW2 Gi0/2 and Gi0/3 to hosts</td><td>Access</td><td>Inherit edge mode on each switch where the default is configured</td></tr>
+            <tr><td>SW1 Gi0/0 ↔ SW2 Gi0/0</td><td>Trunk</td><td>Normal STP</td></tr>
+            <tr><td>SW1 Gi0/1 ↔ SW2 Gi0/1</td><td>Trunk</td><td>Normal STP</td></tr>
+          </tbody>
+        </table>
+        ${code(`show interfaces trunk
+show spanning-tree interface gi0/2 detail
+show spanning-tree interface gi0/1 detail
+show spanning-tree vlan 1`)}
+        <p>On SW1 Gi0/2, look for <code>The port is in the portfast edge mode by default</code>. That line confirms inheritance. The Gi0/1 trunk follows normal STP role and state selection. Its state can change as STP converges. Use the VLAN view to check which redundant trunk is forwarding and which is blocked in the stable topology.</p>
+        <h4>Override the global default on one access port</h4>
+        <p>If Gi0/3 leads to a bridge instead of an end host, explicitly disable inherited PortFast on that interface. This example uses the IOS syntax shown in the lab. Use interface CLI help to confirm the syntax supported by your release.</p>
+        ${code(`configure terminal
+interface GigabitEthernet0/3
+ spanning-tree portfast disable
+end
+show spanning-tree interface gi0/3 detail`)}
         <p>To remove the IOS XE global default, use <code>no spanning-tree portfast edge default</code> in global configuration mode.</p>
       </details>
       <details class="tech-command-category" id="stp-bpdu-guard">
