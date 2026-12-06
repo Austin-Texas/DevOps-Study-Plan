@@ -271,6 +271,38 @@ show interfaces trunk`)}
         <p>Use the global default on access switches where nontrunking ports connect to end devices. An inter-switch link configured as an access port can also inherit the default, so review those ports before enabling it. Pair PortFast with BPDU Guard on verified host-facing ports.</p>
         <p>To remove the IOS XE global default, use <code>no spanning-tree portfast edge default</code> in global configuration mode.</p>
       </details>
+      <details class="tech-command-category" id="stp-bpdu-guard">
+        <summary>BPDU Guard</summary>
+        <p>BPDU Guard protects host-facing ports. If a protected port receives a BPDU, the switch typically puts the interface into err-disabled state. A BPDU on a host port can indicate a connected switch, an endpoint bridge, or a cabling mistake.</p>
+        <h4>Enable it on a single host port</h4>
+        <p>Use an actual host-facing interface in place of Gi6/0/1. Interface-level BPDU Guard applies even without PortFast. Keep this setting off inter-switch uplinks and trunks that are expected to receive BPDUs.</p>
+        ${code(`configure terminal
+interface GigabitEthernet6/0/1
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+end`)}
+        <h4>Enable it by default on PortFast edge ports</h4>
+        <p>The global setting protects ports operating in PortFast edge mode. It does not enable PortFast itself. On older IOS, check for <code>spanning-tree portfast bpduguard default</code>.</p>
+        ${code(`configure terminal
+spanning-tree portfast edge bpduguard default
+end
+show spanning-tree summary
+show spanning-tree interface GigabitEthernet6/0/1 detail
+show interfaces status err-disabled
+show logging | include BPDUGUARD|BPDU|ERR_DISABLE
+show errdisable recovery`)}
+        <h4>Recover an affected port</h4>
+        <p>Use the logs to identify the port and confirm the cause. Remove the unexpected bridge or correct the cabling before restoring the port. Then run the following on the affected switch and confirm that the interface returns to service without another BPDU Guard event.</p>
+        ${code(`configure terminal
+interface GigabitEthernet6/0/1
+ shutdown
+ no shutdown
+end
+show interfaces status err-disabled
+show spanning-tree vlan 102`)}
+        <p>In an isolated lab, attach a spare switch that sends BPDUs to the protected port. Predict the err-disabled state, confirm it with the commands above, disconnect the spare switch, and recover the port.</p>
+        <p><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/26-x/command_reference/b_26x_9300_cr/layer_2_3_commands.html" target="_blank" rel="noopener">Cisco Catalyst 9300 Layer 2 command reference</a></p>
+      </details>
       <details class="tech-command-category">
         <summary>Find the right command</summary>
         <dl>
