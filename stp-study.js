@@ -288,6 +288,13 @@ interface GigabitEthernet0/1
 end
 show spanning-tree interface GigabitEthernet0/1 detail`)}
         <p>This applies to Gi0/1 only. On IOS XE releases that use explicit edge syntax, use <code>spanning-tree portfast edge</code> in interface configuration mode.</p>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">SW1(config)# interface g0/1
+SW1(config-if)# spanning-tree portfast
+%Warning: portfast should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc... to this
+ interface when portfast is enabled, can cause temporary bridging loops.
+ Use with CAUTION</pre></div>
+        <p><strong>Why IOS displays this warning.</strong> The CLI is reminding you to verify what is connected to Gi0/1. PortFast starts forwarding as soon as the link comes up. If that link connects to a switch or bridge and creates a redundant Layer 2 path, frames can loop before STP converges. Use PortFast on the verified host link shown above. Keep normal STP behavior on inter-switch links, even when they operate in access mode.</p>
         <h4>Enable PortFast globally</h4>
         <p>The screenshot uses <code>spanning-tree portfast default</code> in global configuration mode. The IOS XE example below uses the explicit edge syntax. End hosts commonly use access links, and switch links carrying several VLANs use trunks. An inter-switch link can also be configured as an access link, so check what is connected before relying on the global default.</p>
         <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
