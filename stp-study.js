@@ -88,7 +88,7 @@ function renderStpStudy() {
     <section class="tech-unified-panel" aria-labelledby="stp-title">
       <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree</h2>
       <p>Predict the forwarding topology, diagnose faults with IOS XE evidence, and verify convergence on a dual-core network.</p>
-      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-show-output">CLI output examples</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
+      <p><a href="#stp-agenda">Study agenda</a> · <a href="#stp-theory">Protocol and election</a> · <a href="#stp-path-cost">Path cost</a> · <a href="#stp-show-output">CLI output examples</a> · <a href="#stp-quiz">Practice quiz</a> · <a href="#stp-labs">Dual-core labs</a> · <a href="#stp-faults">Troubleshooting</a> · <a href="#stp-stack">Access stack case</a> · <a href="#stp-field">Field runbook</a></p>
     </section>
     <section class="tech-unified-panel" id="stp-agenda">
       <h3 class="tech-unified-heading">STP study agenda and demos</h3>
@@ -275,6 +275,70 @@ Gi0/2         Desg FWD 4         128.3    P2p Edge</pre></div>
         <p>Core A wins with priority 4096 + 102 = 4198. Site 1 sends traffic toward the root through Gi0/0. Root ID Cost is cumulative. The interface table lists individual port costs. If Gi0/1 leads to Core B and Core B reaches Core A over another cost-4 link, the backup path costs 8 even though the Gi0/1 row shows 4. Altn BLK is the expected standby role here.</p>
         <details><summary>Predict what happens when Gi0/0 goes down</summary><p>If the backup path is healthy, Gi0/1 becomes Root FWD and the cumulative root path cost rises to 8. Core A stays root. Verify with <code>show spanning-tree vlan 102</code> after convergence.</p></details>
       </details>
+    </section>
+    <section class="tech-unified-panel" id="stp-quiz">
+      <h3 class="tech-unified-heading">STP family practice quiz</h3>
+      <p>For each topology, elect the root first, then choose one root port per nonroot switch and one designated port per segment. Assume stable point-to-point links and one STP instance unless specified.</p>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>1. Root election with a priority tie</strong></h4>
+        <p>VLAN 102 has three switches. A and B have base priority 4096 and MACs 0011.0000.000a and 0011.0000.000b. C has priority 8192 and MAC 0000.0000.0001. Which switch wins and what priority will Cisco display?</p>
+        <details><summary>Reveal answer</summary><p>A wins. A and B both advertise 4198 (4096 + 102), and A has the lower MAC. C loses at the priority comparison.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>2. Parallel links and sender port ID</strong></h4>
+        <p>SW1 is root. Its Gi0/1 (port ID 128.1) connects to SW2 Gi0/9. Its Gi0/2 (128.2) connects to SW2 Gi0/8. Both links cost 4. Name all four port roles.</p>
+        <details><summary>Reveal answer</summary><p>SW1 Gi0/1 and Gi0/2 are designated. SW2 Gi0/9 is root because it receives the lower sender port ID. SW2 Gi0/8 is alternate in RSTP and discards.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>3. Four-switch port-role exercise</strong></h4>
+        <p>Links are A Gi0/1 ↔ B Gi0/1, A Gi0/2 ↔ C Gi0/1, B Gi0/2 ↔ D Gi0/1, and C Gi0/2 ↔ D Gi0/2. All links cost 4. Bridge IDs sort A &lt; B &lt; C &lt; D. Identify the root and role at both ends of every link.</p>
+        <details><summary>Reveal answer</summary><p>A is root. A–B and A–C are designated at A and root at B and C. Both B and C advertise cost 4 toward D. D prefers B’s lower bridge ID, so D Gi0/1 is root and D Gi0/2 is alternate. B Gi0/2 and C Gi0/2 are designated.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>4. Mixed speeds and designated-port selection</strong></h4>
+        <p>In a triangle, A is root. A–B costs 19, A–C costs 4, and C–B costs 4 using the short method. Name the roles at both ends of every link.</p>
+        <details><summary>Reveal answer</summary><p>A is designated on both links. C’s port toward A is root. C is designated toward B, and B’s port toward C is root at cumulative cost 8. B’s direct port toward A is alternate because its cost is 19.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>5. Classic STP and RSTP states</strong></h4>
+        <p>Which state learns source MAC addresses before forwarding? What RSTP state covers a blocked alternate port?</p>
+        <details><summary>Reveal answer</summary><p>Learning learns source MAC addresses without forwarding user traffic. An RSTP alternate port is discarding. Cisco output can display Altn BLK.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>6. PVST+ and Rapid PVST+</strong></h4>
+        <p>Can Core A be root for VLAN 102 and Core B for VLAN 99 in both modes? How do the modes differ?</p>
+        <details><summary>Reveal answer</summary><p>Yes. Both run one tree per VLAN. Rapid PVST+ uses RSTP, including proposal/agreement on eligible point-to-point links, while PVST+ uses classic STP convergence.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>7. CST and MSTP</strong></h4>
+        <p>A pair of switches matches MST region name and revision, but one maps VLAN 102 to instance 1 and the other maps it to instance 2. Are they in the same region? How does this differ from a common tree?</p>
+        <details><summary>Reveal answer</summary><p>They are in different regions because the mappings differ. A common spanning tree supplies one shared topology. MSTP uses a common topology across regions and allows multiple instance topologies inside a region.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>8. PortFast default</strong></h4>
+        <p>A switch has host-facing access ports and ordinary switch-to-switch trunks with no interface overrides. Which inherit the global spanning-tree portfast default setting? A. Access ports B. Trunks C. Both D. Neither</p>
+        <details><summary>Reveal answer</summary><p>A. Eligible nontrunking ports inherit the setting. An ordinary operational trunk does not become an edge trunk by this command.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>9. BPDU Guard, Root Guard, or Loop Guard</strong></h4>
+        <p>Choose a feature for each case. A host port receives a BPDU. A designated downlink receives a superior BPDU. An alternate uplink stops receiving expected BPDUs while its link stays up.</p>
+        <details><summary>Reveal answer</summary><p>Use BPDU Guard on the host port, Root Guard on the designated downlink, and Loop Guard on the alternate uplink. Check err-disable for BPDU Guard and inconsistent-port output for the latter two.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>10. BPDU Filter on a redundant link</strong></h4>
+        <p>Why is forcing interface BPDU Filter on a redundant inter-switch trunk risky?</p>
+        <details><summary>Reveal answer</summary><p>Suppressing received and transmitted BPDUs can prevent STP from seeing the redundant path and leave a forwarding loop.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>11. Legacy convergence features</strong></h4>
+        <p>Which legacy PVST+ feature helps with a directly failed uplink and which helps with an indirect failure?</p>
+        <details><summary>Reveal answer</summary><p>UplinkFast helps with directly detected uplink failure at an access switch. BackboneFast helps eligible indirect failures. Rapid PVST+ provides its own convergence mechanisms.</p></details>
+      </article>
+      <article class="tech-command-category" style="padding:12px">
+        <h4><strong>12. Troubleshoot a PVID inconsistency</strong></h4>
+        <p>Your copper trunk reports a VLAN 99 PVID inconsistency. Which two show commands do you run first and where?</p>
+        <details><summary>Reveal answer</summary><p>Run show interfaces trunk and show spanning-tree inconsistentports on both ends of the stack-to-copper trunk. Compare the operational native VLANs and affected interface. Check mode and tagging next.</p></details>
+      </article>
     </section>
     <section class="tech-unified-panel" id="stp-labs">
       <h3 class="tech-unified-heading">Dual-core lab</h3>
