@@ -1,112 +1,176 @@
 function renderStpStudy() {
   const code = (commands) => `<div class="code-block-wrap"><div class="code-block-header"><span class="code-block-lang">Cisco IOS / IOS XE</span><button class="copy-btn">Copy</button></div><pre>${escapeHtml(commands)}</pre></div>`;
-  const feature = (name, badge, use, behavior, warning) => `<article class="stp-feature-card"><div class="stp-feature-icon">${badge}</div><div><h4>${name}</h4><p><strong>Use:</strong> ${use}</p><p><strong>Behavior:</strong> ${behavior}</p><p class="stp-warning"><strong>Important:</strong> ${warning}</p></div></article>`;
+  const card = (title, body) => `<article class="stp-subject"><h4>${title}</h4><p>${body}</p></article>`;
   return `
   <style>
-    .stp-visual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:14px 0}.stp-feature-card{display:flex;gap:14px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card);box-shadow:var(--shadow-sm)}.stp-feature-icon{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:13px;background:var(--accent-light);font-size:23px}.stp-feature-card h4{font-size:16px;font-weight:800;margin-bottom:7px}.stp-feature-card p{font-size:13px;line-height:1.55;color:var(--txt-secondary);margin:4px 0}.stp-warning{border-left:3px solid var(--accent-orange);padding-left:9px}.stp-diagram{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,var(--bg-elevated),var(--bg-section));overflow:auto}.stp-diagram svg{display:block;width:100%;min-width:720px;height:auto}.stp-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--txt-secondary);margin:10px 0}.stp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.stp-callout{padding:13px 15px;border-radius:13px;background:var(--accent-light);border:1px solid var(--border);font-size:13px;line-height:1.55;margin:12px 0}.stp-compare{width:100%;border-collapse:collapse;font-size:13px}.stp-compare th,.stp-compare td{padding:11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.stp-compare th{background:var(--bg-section)}@media(max-width:600px){.stp-feature-card{display:block}.stp-feature-icon{margin-bottom:10px}}
+    .stp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:14px 0}.stp-subject{border:1px solid var(--border);border-radius:15px;padding:15px;background:var(--bg-card);box-shadow:var(--shadow-sm)}.stp-subject h4{font-size:15px;font-weight:800;margin-bottom:7px}.stp-subject p,.stp-list{font-size:13px;line-height:1.6;color:var(--txt-secondary)}.stp-list{padding-left:22px}.stp-note{padding:13px 15px;border:1px solid var(--border);border-left:4px solid var(--accent-orange);border-radius:12px;background:var(--accent-light);font-size:13px;line-height:1.6;margin:12px 0}.stp-diagram{margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:18px;background:#f8fafc;overflow:auto}.stp-diagram svg{display:block;width:100%;min-width:760px;height:auto}.stp-table{width:100%;border-collapse:collapse;font-size:13px}.stp-table th,.stp-table td{padding:11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.stp-table th{background:var(--bg-section)}.stp-answer{color:#166534;font-weight:800}.stp-wrong{color:#b91c1c}.stp-quiz{border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg-card)}.stp-quiz li{margin:7px 0}@media(max-width:600px){.stp-grid{grid-template-columns:1fr}}
   </style>
-  <section class="tech-unified-panel" aria-labelledby="stp-title">
-    <h2 id="stp-title" class="tech-unified-heading">Advanced Spanning Tree Toolkit</h2>
-    <p>Use the protection feature that matches the port role. The diagrams below show where each feature belongs and what failure each feature prevents.</p>
-    <div class="stp-legend"><span><i class="stp-dot" style="background:#22c55e"></i>Forwarding</span><span><i class="stp-dot" style="background:#2563eb"></i>Root port</span><span><i class="stp-dot" style="background:#f59e0b"></i>Protected edge</span><span><i class="stp-dot" style="background:#ef4444"></i>Blocked / inconsistent</span></div>
-  </section>
 
-  <section class="tech-unified-panel" id="stp-toolkit">
-    <h3 class="tech-unified-heading">STP Toolkit quick reference</h3>
-    <div class="stp-visual-grid">
-      ${feature('PortFast','⚡','Verified ports connected to end hosts.','Immediately enters the forwarding state instead of waiting through classic listening and learning.','Do not use on an ordinary switch-to-switch link. Immediate forwarding can create a temporary Layer 2 loop.')}
-      ${feature('BPDU Guard','🛡️','Host-facing edge ports where BPDUs should never arrive.','A received BPDU normally places the protected interface into err-disabled state.','Correct the connected switch, bridge, or cabling mistake before recovering the interface.')}
-      ${feature('BPDU Filter','🚫','Rare, carefully designed edge cases.','Interface-level filtering stops the port from sending and processing BPDUs.','Forced filtering can hide a redundant path from STP and create a persistent loop. Avoid it on inter-switch links.')}
-      ${feature('Root Guard','👑','A designated downlink where the downstream switch must never influence the root election.','A superior BPDU places the affected STP instance into root-inconsistent state.','Root Guard protects root placement. It does not err-disable the physical interface and automatically recovers when superior BPDUs stop.')}
-      ${feature('Loop Guard','🔁','Root or alternate switch ports that are expected to keep receiving BPDUs.','If expected BPDUs disappear while the link remains up, the instance enters loop-inconsistent state.','Use it to protect against unidirectional or silent BPDU loss. Do not combine Root Guard and Loop Guard on one interface.')}
-    </div>
-
-    <div class="stp-diagram" role="img" aria-label="Network diagram showing correct placement of PortFast, BPDU Guard, Root Guard, and Loop Guard">
-      <svg viewBox="0 0 1120 480" xmlns="http://<scrubbed-url-domain>/2000/svg">
-        <defs><filter id="shadow"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".16"/></filter><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker></defs>
-        <rect x="20" y="20" width="1080" height="440" rx="24" fill="#f8fafc" stroke="#cbd5e1"/>
-        <text x="560" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">Where each STP protection feature belongs</text>
-        <g filter="url(#shadow)"><rect x="450" y="80" width="220" height="86" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="560" y="115" text-anchor="middle" font-size="20" font-weight="800" fill="#1e3a8a">CORE-SW1</text><text x="560" y="143" text-anchor="middle" font-size="15" fill="#1e40af">Intended Root Bridge</text></g>
-        <g filter="url(#shadow)"><rect x="175" y="245" width="220" height="86" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><text x="285" y="280" text-anchor="middle" font-size="20" font-weight="800" fill="#0c4a6e">ACCESS-SW1</text><text x="285" y="307" text-anchor="middle" font-size="14" fill="#075985">Root port toward core</text></g>
-        <g filter="url(#shadow)"><rect x="725" y="245" width="220" height="86" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="835" y="280" text-anchor="middle" font-size="20" font-weight="800" fill="#78350f">DOWNSTREAM-SW</text><text x="835" y="307" text-anchor="middle" font-size="14" fill="#92400e">Must not become root</text></g>
-        <line x1="475" y1="166" x2="350" y2="245" stroke="#2563eb" stroke-width="6"/><text x="370" y="188" font-size="15" font-weight="700" fill="#2563eb">Root / alternate path</text><rect x="342" y="198" width="112" height="30" rx="15" fill="#fee2e2"/><text x="398" y="219" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">LOOP GUARD</text>
-        <line x1="645" y1="166" x2="780" y2="245" stroke="#22c55e" stroke-width="6"/><text x="745" y="188" font-size="15" font-weight="700" fill="#166534">Designated downlink</text><rect x="685" y="198" width="112" height="30" rx="15" fill="#fef3c7"/><text x="741" y="219" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">ROOT GUARD</text>
-        <g filter="url(#shadow)"><rect x="90" y="390" width="150" height="48" rx="14" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="165" y="420" text-anchor="middle" font-size="17" font-weight="800" fill="#166534">WORKSTATION</text></g>
-        <g filter="url(#shadow)"><rect x="330" y="390" width="150" height="48" rx="14" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="405" y="420" text-anchor="middle" font-size="17" font-weight="800" fill="#166534">PRINTER</text></g>
-        <line x1="245" y1="331" x2="172" y2="390" stroke="#f59e0b" stroke-width="5"/><line x1="325" y1="331" x2="400" y2="390" stroke="#f59e0b" stroke-width="5"/>
-        <rect x="205" y="345" width="160" height="30" rx="15" fill="#ffedd5"/><text x="285" y="366" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">PORTFAST + BPDU GUARD</text>
-        <path d="M945 285 C1030 285 1030 120 680 120" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/><text x="960" y="210" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">Superior BPDU attempt blocked</text>
-      </svg>
-    </div>
+  <section class="tech-unified-panel">
+    <h2 class="tech-unified-heading">Spanning Tree Protocol · Complete Study Section</h2>
+    <p class="stp-list">This section combines STP modes, root election, path selection, PortFast, BPDU protections, Root Guard, Loop Guard, configuration, verification, failure states, and exam-style checks.</p>
   </section>
 
   <section class="tech-unified-panel">
-    <h3 class="tech-unified-heading">Root Guard topology and port roles</h3>
-    <p>In the stable topology, SW1 is the root. SW2 and SW3 use their links toward SW1 as root ports. The SW2 to SW3 segment has one designated port and one alternate/discarding port. Root Guard belongs on a designated port facing a switch that must not advertise a better root.</p>
-    <div class="stp-diagram" role="img" aria-label="Three switch triangle showing designated, root, and alternate STP roles">
-      <svg viewBox="0 0 1050 470" xmlns="http://<scrubbed-url-domain>/2000/svg">
-        <rect x="15" y="15" width="1020" height="440" rx="24" fill="#f8fafc" stroke="#cbd5e1"/>
-        <text x="525" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">Stable STP topology with Root Guard</text>
-        <rect x="415" y="78" width="220" height="85" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="525" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">SW1 · ROOT</text><text x="525" y="140" text-anchor="middle" font-size="14" fill="#1e40af">Lowest Bridge ID</text>
-        <rect x="155" y="310" width="220" height="85" rx="18" fill="#ecfeff" stroke="#0891b2" stroke-width="3"/><text x="265" y="345" text-anchor="middle" font-size="21" font-weight="800" fill="#164e63">SW2</text><text x="265" y="372" text-anchor="middle" font-size="14" fill="#155e75">Non-root switch</text>
-        <rect x="675" y="310" width="220" height="85" rx="18" fill="#ecfeff" stroke="#0891b2" stroke-width="3"/><text x="785" y="345" text-anchor="middle" font-size="21" font-weight="800" fill="#164e63">SW3</text><text x="785" y="372" text-anchor="middle" font-size="14" fill="#155e75">Non-root switch</text>
-        <line x1="445" y1="163" x2="330" y2="310" stroke="#22c55e" stroke-width="7"/><line x1="605" y1="163" x2="720" y2="310" stroke="#22c55e" stroke-width="7"/><line x1="375" y1="353" x2="675" y2="353" stroke="#ef4444" stroke-width="6" stroke-dasharray="13 9"/>
-        <text x="360" y="205" font-size="16" font-weight="800" fill="#166534">D</text><text x="338" y="285" font-size="16" font-weight="800" fill="#2563eb">R</text><text x="680" y="205" font-size="16" font-weight="800" fill="#166534">D</text><text x="702" y="285" font-size="16" font-weight="800" fill="#2563eb">R</text>
-        <text x="435" y="340" font-size="16" font-weight="800" fill="#166534">D</text><text x="610" y="340" font-size="16" font-weight="800" fill="#b91c1c">A / BLK</text>
-        <rect x="405" y="382" width="240" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/><text x="525" y="407" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">ROOT GUARD on designated edge</text>
-        <text x="525" y="447" text-anchor="middle" font-size="13" fill="#475569">D = Designated · R = Root · A/BLK = Alternate / Discarding</text>
-      </svg>
+    <h3 class="tech-unified-heading">STP modes and root bridge election</h3>
+    <div class="stp-grid">
+      ${card('PVST+','Runs a separate classic spanning-tree instance for each VLAN. Configure with <code>spanning-tree mode pvst</code>.')}
+      ${card('Rapid PVST+','Runs a rapid spanning-tree instance per VLAN and provides faster convergence. Configure with <code>spanning-tree mode rapid-pvst</code>.')}
+      ${card('MST','Maps multiple VLANs to a smaller number of spanning-tree instances. Region name, revision, and VLAN mappings must match.')}
+      ${card('Root bridge','The switch with the lowest Bridge ID becomes root. Bridge ID includes bridge priority, extended system ID, and MAC address.')}
     </div>
-    <div class="stp-callout"><strong>Correction to remember:</strong> Root Guard does not simply “disable a port.” A superior BPDU places the affected VLAN or STP instance into <code>root-inconsistent</code>. The physical link can remain up, and forwarding resumes automatically after superior BPDUs stop.</div>
+    ${code(`configure terminal
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1 root primary
+spanning-tree vlan 10,20 root secondary
+end
+
+show spanning-tree root
+show spanning-tree vlan 1
+show spanning-tree summary`)}
+    <div class="stp-note"><strong>Priority display:</strong> VLAN 1 can display an effective priority such as <code>24577</code>. The configured bridge-priority component is 24576, and the extended system ID adds VLAN 1.</div>
   </section>
 
   <section class="tech-unified-panel">
-    <h3 class="tech-unified-heading">What happens during each protection event?</h3>
-    <div style="overflow-x:auto"><table class="stp-compare"><thead><tr><th>Feature</th><th>Trigger</th><th>Resulting state</th><th>Recovery</th></tr></thead><tbody>
-      <tr><td><strong>BPDU Guard</strong></td><td>BPDU received on protected edge port</td><td><code>err-disabled</code></td><td>Remove the unexpected Layer 2 device, verify the cause, then recover the interface manually or through an approved err-disable policy.</td></tr>
-      <tr><td><strong>Root Guard</strong></td><td>Superior BPDU received on a protected designated port</td><td><code>root-inconsistent</code></td><td>Automatic after superior BPDUs stop.</td></tr>
-      <tr><td><strong>Loop Guard</strong></td><td>Expected BPDUs stop arriving on a root or alternate port while the link remains up</td><td><code>loop-inconsistent</code></td><td>Automatic when valid BPDUs return.</td></tr>
-      <tr><td><strong>BPDU Filter</strong></td><td>Configured behavior, not a fault trigger</td><td>BPDUs suppressed at interface level</td><td>Remove filtering and verify the resulting STP topology.</td></tr>
-    </tbody></table></div>
+    <h3 class="tech-unified-heading">Port roles, path cost, and port priority</h3>
+    <div class="stp-grid">
+      ${card('Root Port','Best path from a non-root switch toward the root bridge. Each non-root switch selects one root port per STP instance.')}
+      ${card('Designated Port','Best port on a network segment. Designated ports forward traffic toward and away from the root.')}
+      ${card('Alternate Port','Backup path that remains discarding to prevent a Layer 2 loop.')}
+      ${card('Path Cost','Lower total root-path cost wins. Interface cost can be changed per VLAN to influence path selection.')}
+      ${card('Port Priority','A downstream tie-breaker. Cisco values range from 0 through 224 in increments of 32; lower is preferred.')}
+    </div>
+    ${code(`configure terminal
+interface GigabitEthernet0/1
+ spanning-tree vlan 1 cost 200
+ spanning-tree vlan 1 port-priority 32
+end
+
+show spanning-tree vlan 1
+show spanning-tree interface GigabitEthernet0/1 detail`)}
   </section>
 
   <section class="tech-unified-panel">
-    <h3 class="tech-unified-heading">Configuration and verification</h3>
-    ${code(`! Verified end-host access port
+    <h3 class="tech-unified-heading">PortFast</h3>
+    <ul class="stp-list"><li>Allows a verified end-host port to enter forwarding immediately instead of waiting through classic Listening and Learning.</li><li><code>spanning-tree portfast default</code> enables PortFast on access ports, not trunk ports.</li><li>On modern Cisco software, the running configuration may display the <code>edge</code> keyword automatically.</li><li>PortFast does not disable STP. The port can still send and receive BPDUs unless another feature changes that behavior.</li><li>Do not use ordinary PortFast on switch-to-switch links because immediate forwarding can create a temporary Layer 2 loop.</li></ul>
+    ${code(`! Per-interface access edge
 configure terminal
-interface GigabitEthernet1/0/10
+interface GigabitEthernet0/2
  switchport mode access
- spanning-tree portfast edge
+ spanning-tree portfast
+end
+
+! Global default for access ports
+configure terminal
+spanning-tree portfast default
+end
+
+! Disable the global default on one access port
+configure terminal
+interface GigabitEthernet0/20
+ spanning-tree portfast disable
+end
+
+! Verify the stored syntax and operational state
+show running-config interface GigabitEthernet0/2
+show spanning-tree interface GigabitEthernet0/2 detail`)}
+    <div class="stp-note"><strong>Exam answer:</strong> After <code>spanning-tree portfast default</code>, <strong>all access ports</strong> use PortFast. Trunks are not affected by this command.</div>
+  </section>
+
+  <section class="tech-unified-panel">
+    <h3 class="tech-unified-heading">PortFast on an endpoint trunk</h3>
+    <p class="stp-list">Standard PortFast applies to access ports. Use trunk PortFast only when the trunk terminates on a single endpoint that requires multiple VLANs, such as a virtualization server or a router-on-a-stick. Do not apply it to a normal inter-switch trunk.</p>
+    ${code(`configure terminal
+interface GigabitEthernet0/3
+ switchport mode trunk
+ spanning-tree portfast trunk
+end
+
+show spanning-tree interface GigabitEthernet0/3 detail`)}
+  </section>
+
+  <section class="tech-unified-panel">
+    <h3 class="tech-unified-heading">STP Toolkit</h3>
+    <div class="stp-grid">
+      ${card('PortFast','Immediately moves verified host-facing ports to forwarding, bypassing classic Listening and Learning delays.')}
+      ${card('BPDU Guard','If a BPDU arrives on the protected edge, the interface enters <code>err-disabled</code>. This protects against a user connecting a switch or bridge.')}
+      ${card('BPDU Filter','Suppresses BPDU behavior. Interface-level filtering can hide a redundant path from STP and create a persistent loop, so use only in deliberate designs.')}
+      ${card('Root Guard','A superior BPDU on a protected designated port places the VLAN or STP instance into <code>root-inconsistent</code>, preserving the intended root.')}
+      ${card('Loop Guard','If expected BPDUs disappear on a root or alternate port while the link remains up, the instance enters <code>loop-inconsistent</code> instead of forwarding.')}
+    </div>
+  </section>
+
+  <section class="tech-unified-panel">
+    <h3 class="tech-unified-heading">Where the protection features belong</h3>
+    <div class="stp-diagram" role="img" aria-label="STP network diagram showing PortFast and BPDU Guard on host ports, Root Guard on a designated downlink, and Loop Guard on a redundant switch path">
+      <svg viewBox="0 0 1120 520" xmlns="http://<scrubbed-url-domain>/2000/svg">
+        <rect x="12" y="12" width="1096" height="496" rx="25" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="560" y="50" text-anchor="middle" font-size="25" font-weight="800" fill="#0f172a">STP protection placement</text>
+        <rect x="445" y="80" width="230" height="88" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/><text x="560" y="116" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">SW1 · ROOT</text><text x="560" y="145" text-anchor="middle" font-size="14" fill="#1e40af">Intended root bridge</text>
+        <rect x="155" y="275" width="220" height="88" rx="18" fill="#ecfeff" stroke="#0891b2" stroke-width="3"/><text x="265" y="311" text-anchor="middle" font-size="21" font-weight="800" fill="#164e63">SW2</text><text x="265" y="340" text-anchor="middle" font-size="14" fill="#155e75">Access switch</text>
+        <rect x="745" y="275" width="220" height="88" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="855" y="311" text-anchor="middle" font-size="21" font-weight="800" fill="#78350f">SW3</text><text x="855" y="340" text-anchor="middle" font-size="14" fill="#92400e">Downstream switch</text>
+        <line x1="470" y1="168" x2="330" y2="275" stroke="#22c55e" stroke-width="7"/><line x1="650" y1="168" x2="800" y2="275" stroke="#22c55e" stroke-width="7"/><line x1="375" y1="319" x2="745" y2="319" stroke="#ef4444" stroke-width="6" stroke-dasharray="13 9"/>
+        <text x="360" y="210" font-size="15" font-weight="800" fill="#2563eb">Root port</text><rect x="326" y="225" width="126" height="30" rx="15" fill="#fee2e2"/><text x="389" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">LOOP GUARD</text>
+        <text x="710" y="210" font-size="15" font-weight="800" fill="#166534">Designated downlink</text><rect x="700" y="225" width="126" height="30" rx="15" fill="#fef3c7"/><text x="763" y="246" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">ROOT GUARD</text>
+        <rect x="70" y="430" width="170" height="52" rx="15" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="155" y="462" text-anchor="middle" font-size="17" font-weight="800" fill="#166534">WORKSTATION</text>
+        <rect x="320" y="430" width="170" height="52" rx="15" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="405" y="462" text-anchor="middle" font-size="17" font-weight="800" fill="#166534">PRINTER</text>
+        <line x1="220" y1="363" x2="155" y2="430" stroke="#f59e0b" stroke-width="5"/><line x1="310" y1="363" x2="405" y2="430" stroke="#f59e0b" stroke-width="5"/><rect x="170" y="382" width="230" height="32" rx="16" fill="#ffedd5"/><text x="285" y="404" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">PORTFAST + BPDU GUARD</text>
+        <text x="560" y="308" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">Alternate / discarding path</text><text x="560" y="342" text-anchor="middle" font-size="13" fill="#475569">One redundant path must not forward</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="tech-unified-panel">
+    <h3 class="tech-unified-heading">BPDU Guard configuration, event, and recovery</h3>
+    ${code(`! Per-interface configuration
+configure terminal
+interface GigabitEthernet0/2
+ spanning-tree portfast
  spanning-tree bpduguard enable
 end
 
-! Designated downlink that must not receive a superior BPDU
+! Global default: applies BPDU Guard to PortFast-enabled interfaces
 configure terminal
-interface TenGigabitEthernet1/1/3
- spanning-tree guard root
+spanning-tree portfast bpduguard default
 end
 
-! Root or alternate switch link expected to receive BPDUs
+! Verify and troubleshoot
+show spanning-tree summary
+show interfaces status err-disabled
+show errdisable recovery
+show logging | include BPDUGUARD|ERR_DISABLE|SPANTREE
+
+! Recover only after removing the unexpected switch or bridge
 configure terminal
+interface GigabitEthernet0/2
+ shutdown
+ no shutdown
+end`)}
+    <div class="stp-note"><strong>Typical event:</strong> A received BPDU triggers a <code>SPANTREE-2-BLOCK_BPDUGUARD</code> message and places the interface into <code>err-disabled</code>. The exam-style question “Which feature prevents a loop when a user connects a switch to an access port?” is answered by <strong>BPDU Guard</strong>.</div>
+  </section>
+
+  <section class="tech-unified-panel">
+    <h3 class="tech-unified-heading">Root Guard and Loop Guard</h3>
+    <div style="overflow-x:auto"><table class="stp-table"><thead><tr><th>Feature</th><th>Apply to</th><th>Trigger</th><th>Result</th><th>Recovery</th></tr></thead><tbody><tr><td><strong>Root Guard</strong></td><td>Designated downlink</td><td>Superior BPDU received</td><td><code>root-inconsistent</code></td><td>Automatic after superior BPDUs stop</td></tr><tr><td><strong>Loop Guard</strong></td><td>Root or alternate port expected to receive BPDUs</td><td>Expected BPDUs stop arriving while link remains up</td><td><code>loop-inconsistent</code></td><td>Automatic when valid BPDUs return</td></tr></tbody></table></div>
+    ${code(`configure terminal
+interface TenGigabitEthernet1/1/3
+ spanning-tree guard root
+exit
 interface TenGigabitEthernet1/1/4
  spanning-tree guard loop
 end
 
-! Verify protection state and port roles
-show spanning-tree summary
-show spanning-tree vlan 102
-show spanning-tree interface TenGigabitEthernet1/1/3 detail
 show spanning-tree inconsistentports
-show interfaces status err-disabled
-show logging | include BPDUGUARD|ROOTGUARD|LOOPGUARD|SPANTREE`)}
-    <div class="stp-callout"><strong>Safe workflow:</strong> confirm the interface role in every carried VLAN before selecting Root Guard or Loop Guard. Apply PortFast and BPDU Guard only after confirming the port is host-facing.</div>
+show spanning-tree interface TenGigabitEthernet1/1/3 detail
+show spanning-tree interface TenGigabitEthernet1/1/4 detail`)}
+    <div class="stp-note"><strong>Accuracy note:</strong> Root Guard and Loop Guard do not normally administratively shut the physical interface. They block forwarding for the affected STP instance through an inconsistent state.</div>
   </section>
 
   <section class="tech-unified-panel">
-    <h3 class="tech-unified-heading">Practice checks</h3>
-    <details class="tech-command-category"><summary><span class="tech-arrow"></span>1. A user connects a small switch to a host port</summary><div style="padding:0 14px 14px"><p>Use PortFast with BPDU Guard. If the connected switch sends a BPDU, the protected access interface becomes err-disabled.</p></div></details>
-    <details class="tech-command-category"><summary><span class="tech-arrow"></span>2. A downstream switch advertises a better root</summary><div style="padding:0 14px 14px"><p>Use Root Guard on the upstream designated downlink. The affected STP instance becomes root-inconsistent until superior BPDUs stop.</p></div></details>
-    <details class="tech-command-category"><summary><span class="tech-arrow"></span>3. An alternate uplink silently stops receiving BPDUs</summary><div style="padding:0 14px 14px"><p>Loop Guard prevents the alternate port from incorrectly transitioning to forwarding and forming a loop.</p></div></details>
-    <details class="tech-command-category"><summary><span class="tech-arrow"></span>4. Why is forced BPDU Filter dangerous?</summary><div style="padding:0 14px 14px"><p>Suppressing sent and received BPDUs can make STP unaware of a redundant Layer 2 path. Both paths may then forward and create a loop.</p></div></details>
+    <h3 class="tech-unified-heading">Exam-style knowledge checks</h3>
+    <div class="stp-quiz"><strong>1. Which ports use PortFast after <code>spanning-tree portfast default</code>?</strong><ol type="A" class="stp-list"><li>No ports</li><li>All trunk ports</li><li>All ports</li><li class="stp-answer">All access ports</li></ol><p class="stp-answer">Answer: D. The global default affects access ports; trunk ports require explicit trunk PortFast.</p></div>
+    <div class="stp-quiz"><strong>2. Which optional feature protects a host-facing port if a user connects a switch?</strong><ol type="A" class="stp-list"><li>PortFast</li><li>Loop Guard</li><li>Root Guard</li><li class="stp-answer">BPDU Guard</li></ol><p class="stp-answer">Answer: D. A received BPDU causes the protected edge to become err-disabled.</p></div>
+    <div class="stp-quiz"><strong>3. Which value is preferred during root election?</strong><p class="stp-answer">The lowest Bridge ID. Bridge priority is compared before the MAC-address portion.</p></div>
+    <div class="stp-quiz"><strong>4. Which feature protects against silent BPDU loss on a root or alternate port?</strong><p class="stp-answer">Loop Guard. The instance enters loop-inconsistent instead of incorrectly transitioning to forwarding.</p></div>
   </section>`;
 }
