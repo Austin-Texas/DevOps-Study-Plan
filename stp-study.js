@@ -365,6 +365,16 @@ show spanning-tree vlan 102`)}
 interface GigabitEthernet0/1
  spanning-tree vlan 1 ?
 end`)}
+        <h4>SW2 interface-mode example</h4>
+        <div class="code-block-wrap"><pre style="overflow-x:auto">SW2(config-if)#spanning-tree vlan 1 cost ?
+  &lt;1-200000000&gt;  Per-VLAN path cost
+SW2(config-if)#spanning-tree vlan 1 port-priority ?
+  &lt;0-224&gt;        Port priority in increments of 32</pre></div>
+        <p>These ranges are from the switch in the screenshot. Use <code>?</code> to confirm the valid values on your platform and software release.</p>
+        ${code(`spanning-tree vlan 1 cost 200
+spanning-tree vlan 1 port-priority 32
+do show spanning-tree vlan 1`)}
+        <p>Both settings apply to VLAN 1 on the selected interface. Cost 200 affects SW2's own candidate path through that port. Priority 32 changes the port ID SW2 advertises on the link. A neighbor considers that sender port ID only after the earlier tie-breakers tie.</p>
         <p><strong>Cost.</strong> The receiving switch adds the local port cost to the neighbor's advertised root path cost. On the downstream switch, try <code>spanning-tree vlan 1 cost 19</code> on one candidate uplink in a short-method lab and compare the total costs.</p>
         <p><strong>Port priority.</strong> On the upstream switch, try <code>spanning-tree vlan 1 port-priority 64</code> on the link you want the downstream switch to prefer when total costs and sender bridge IDs tie. The downstream switch compares the sender's priority first, then its STP port number.</p>
         ${code(`show spanning-tree vlan 1
