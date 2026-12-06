@@ -273,6 +273,23 @@ show spanning-tree interface fastethernet0/1 detail`)}
       </details>
       <details class="tech-command-category">
         <summary>Enable PortFast by default on access ports</summary>
+        <figure style="margin:12px 0">
+          <div style="display:flex;align-items:center;gap:8px;text-align:center">
+            <strong style="border:1px solid currentColor;border-radius:8px;padding:8px">SW1</strong>
+            <span style="flex:1;border-bottom:2px solid currentColor;padding-bottom:4px">Gi0/1 · Access link</span>
+            <strong style="border:1px solid currentColor;border-radius:8px;padding:8px">End host</strong>
+          </div>
+          <figcaption>Gi0/1 is a designated edge port. With PortFast, it enters forwarding at link-up without waiting through classic STP listening and learning.</figcaption>
+        </figure>
+        <h4>Enable PortFast on one interface</h4>
+        ${code(`configure terminal
+interface GigabitEthernet0/1
+ spanning-tree portfast
+end
+show spanning-tree interface GigabitEthernet0/1 detail`)}
+        <p>This applies to Gi0/1 only. On IOS XE releases that use explicit edge syntax, use <code>spanning-tree portfast edge</code> in interface configuration mode.</p>
+        <h4>Enable PortFast globally</h4>
+        <p>The screenshot uses <code>spanning-tree portfast default</code> in global configuration mode. The IOS XE example below uses the explicit edge syntax. End hosts commonly use access links, and switch links carrying several VLANs use trunks. An inter-switch link can also be configured as an access link, so check what is connected before relying on the global default.</p>
         <p>On Catalyst IOS XE, set the global PortFast edge default so eligible nontrunking Layer 2 ports inherit PortFast unless an interface overrides it. An operational trunk keeps normal STP behavior under this global default. An explicit interface-level PortFast trunk configuration is separate.</p>
         ${code(`configure terminal
 spanning-tree portfast edge default
