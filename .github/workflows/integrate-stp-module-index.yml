@@ -1,0 +1,64 @@
+name: Integrate visible STP module index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - stp-module-index.js
+      - .github/workflows/integrate-stp-module-index.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load the STP module index after all STP modules
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+
+          path = Path('index.html')
+          html = path.read_text(encoding='utf-8')
+          tag = '<script src="stp-module-index.js"></script>'
+          html = re.sub(r'\s*<script src=["\']stp-module-index\.js["\']></script>', '', html)
+
+          anchor = '<script src="stp-video-study-addon.js"></script>'
+          if anchor not in html:
+              raise SystemExit('STP video module script tag was not found in index.html')
+
+          html = html.replace(anchor, anchor + '\n' + tag, 1)
+          path.write_text(html, encoding='utf-8')
+
+      - name: Verify every STP script and visible index are integrated once
+        shell: python
+        run: |
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          required = [
+              'stp-study.js',
+              'stp-rootguard-addon.js',
+              'stp-video-study-addon.js',
+              'stp-module-index.js',
+          ]
+          for script in required:
+              count = html.count(f'<script src="{script}"></script>')
+              if count != 1:
+                  raise SystemExit(f'{script}: expected one script tag, found {count}')
+          print('Verified all STP modules and the visible module index.')
+
+      - name: Commit integration
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Visible STP module index is already integrated."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Integrate visible STP module index"
+          git push
