@@ -271,8 +271,8 @@ show spanning-tree interface fastethernet0/1 detail`)}
         </ol>
         <p>On two equal-cost links from the same switch, sender <code>64.2</code> beats <code>128.1</code>. With equal priority, <code>128.1</code> beats <code>128.2</code>. Read those values in the upstream switch's <code>Prio.Nbr</code> column. A Layer 2 EtherChannel appears as one logical STP port.</p>
       </details>
-      <details class="tech-command-category">
-        <summary>Enable PortFast by default on access ports</summary>
+      <details class="tech-command-category" open>
+        <summary>PortFast · commands, examples, and verification</summary>
         <h4>PortFast quick summary</h4>
         <p>With default classic STP timers, a port can spend <strong>15 seconds listening plus 15 seconds learning</strong> before forwarding. PortFast lets a verified edge port enter forwarding at link-up. Rapid STP convergence follows different rules.</p>
         <div style="overflow-x:auto"><table style="width:100%;text-align:left">
