@@ -229,6 +229,20 @@ show spanning-tree interface fastethernet0/1 detail`)}
     </section>
     <section class="tech-unified-panel" id="stp-toolkit">
       <h3 class="tech-unified-heading">Spanning Tree Toolkit</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%;text-align:left">
+          <caption style="text-align:left">STP feature quick reference</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Where to use it</th><th scope="col">Behavior</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PortFast</th><td>Verified end-host port</td><td>Enters forwarding immediately, bypassing classic STP listening and learning.</td></tr>
+            <tr><th scope="row">BPDU Guard</th><td>Host-facing port where BPDUs are unexpected</td><td>Receiving a BPDU typically puts the protected port into <code>err-disabled</code>.</td></tr>
+            <tr><th scope="row">BPDU Filter</th><td>Special-purpose edge designs</td><td>Forced interface filtering suppresses sent and received BPDUs and can allow loops. The global PortFast filter behaves differently and reverts to normal STP if a BPDU arrives.</td></tr>
+            <tr><th scope="row">Root Guard</th><td>Designated downlink that must never become a root port</td><td>A superior BPDU puts the affected STP instance into <code>root-inconsistent</code>. It recovers when superior BPDUs stop.</td></tr>
+            <tr><th scope="row">Loop Guard</th><td>Switch link expected to receive BPDUs on a root or alternate port</td><td>Loss of expected BPDUs puts the affected STP instance into <code>loop-inconsistent</code>. It recovers when valid BPDUs return.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Root Guard and Loop Guard block STP forwarding while the physical link can stay up. Check their states with <code>show spanning-tree inconsistentports</code>.</p>
       <details class="tech-command-category" open>
         <summary>Compare candidate root paths</summary>
         <p>Compare two ports receiving BPDUs for the same root in the same VLAN. Enter each local port cost and the designated path cost from the neighbor. Find both values with <code>show spanning-tree interface &lt;uplink&gt; detail</code>.</p>
